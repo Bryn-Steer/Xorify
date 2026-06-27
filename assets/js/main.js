@@ -203,7 +203,7 @@
     -------------------------------------------------------------------------*/
     var switchPrice = () => {
         function formatUSD(n) {
-            return '$' + Number(n).toLocaleString('en-US');
+            return '£' + Number(n).toLocaleString('en-GB');
         }
 
         function updatePrices(isYearly) {
