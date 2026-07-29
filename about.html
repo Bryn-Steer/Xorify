@@ -1319,34 +1319,27 @@
                         </div>
 
                         <div class="col-lg-6">
-                            <form class="form-contact effectFade fadeUp" action="https://api.web3forms.com/submit" method="POST">
+                            <form
+                                id="xorify-contact-form"
+                                action="https://xorifybrevo.brynsteer.workers.dev/"
+                                method="POST"
+                                class="form-contact m-0 effectFade fadeUp">
                                 <input type="hidden" name="access_key" value="4c12ae0e-597e-4f3c-b7c2-e022b4ea0b84">
                                 <input type="hidden" name="subject" value="New Xorify Website Enquiry">
-                                <input type="hidden" name="from_name" value="Xorify Website">
                                 <input type="checkbox" name="botcheck" style="display: none;">
-
-                                <h4 class="heading fw-semibold">Tell us about your project</h4>
-
+                                <h4 class="heading fw-semibold">Fill this form below</h4>
                                 <fieldset class="mb-21">
                                     <label class="fw-semibold text-body-3 mb-20">Your Name</label>
-                                    <input name="name" type="text" placeholder="Enter your full name" required>
+                                    <input class="" type="text" name="name" placeholder="Enter your full name" required>
                                 </fieldset>
-
-                                <fieldset class="mb-21">
-                                    <label class="fw-semibold text-body-3 mb-20">Business Name</label>
-                                    <input name="business_name" type="text" placeholder="Enter your business name">
-                                </fieldset>
-
                                 <fieldset class="mb-21">
                                     <label class="fw-semibold text-body-3 mb-20">Your E-mail</label>
-                                    <input name="email" type="email" placeholder="Enter your e-mail address" required>
+                                    <input class="" type="email" name="email" placeholder="Enter your e-mail" required>
                                 </fieldset>
-
                                 <fieldset class="mb-21">
                                     <label class="fw-semibold text-body-3 mb-20">Your Phone</label>
-                                    <input name="phone" type="tel" placeholder="Enter your phone number" required>
+                                    <input class="" type="text" name="phone" placeholder="Enter your phone number" required>
                                 </fieldset>
-
                                 <fieldset class="mb-21">
                                     <label class="fw-semibold text-body-3 mb-20">Service Required</label>
                                     <select name="service_required" required>
@@ -1355,13 +1348,33 @@
                                         <option value="Scale Partner">Scale Partner</option>
                                     </select>
                                 </fieldset>
-
                                 <fieldset class="mb-18">
                                     <label class="fw-semibold text-body-3 mb-0">More About The Project</label>
-                                    <textarea name="message" placeholder="Tell us what you need help with, what is not working and what you want to achieve." required></textarea>
+                                    <textarea name="message" class="" placeholder="Tell us about your business, website goals, SEO needs or project requirements" required></textarea>
                                 </fieldset>
+                                <fieldset class="mb-21">
+                                    <label class="d-flex align-items-start gap-12">
+                                        <input
+                                            type="checkbox"
+                                            name="marketing_consent"
+                                            value="yes"
+                                            style="width: auto; margin-top: 6px;"
+                                        >
+                                        <span>
+                                            I would like to receive useful emails from Xorify about services,
+                                            guidance and offers. I can unsubscribe at any time.
+                                        </span>
+                                    </label>
+                                </fieldset>
+                                
+                                <button type="submit" class="tf-btn w-100">Submit Message</button>
 
-                                <button type="submit" class="tf-btn w-100">Submit Enquiry</button>
+                                <div
+                                    id="form-status"
+                                    role="status"
+                                    aria-live="polite"
+                                    style="margin-top: 16px;"
+                                ></div>
                             </form>
                         </div>
                     </div>
