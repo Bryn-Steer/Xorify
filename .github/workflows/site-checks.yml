@@ -8,10 +8,15 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: site-checks-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   static-checks:
+    name: Links, metadata and HTML
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -19,3 +24,54 @@ jobs:
           python-version: "3.12"
       - name: Links, metadata, analytics and accessibility basics
         run: python3 scripts/check_site.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: tests/package-lock.json
+      - name: Install test tools
+        working-directory: tests
+        run: npm ci --no-audit --no-fund
+      - name: HTML validation
+        working-directory: tests
+        run: npm run html
+
+  browser-checks:
+    name: Browser, accessibility, CSP, consent and forms
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: tests/package-lock.json
+      - name: Install test tools
+        working-directory: tests
+        run: npm ci --no-audit --no-fund
+      - name: Browser checks (all pages, mobile and desktop)
+        working-directory: tests
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+        run: npm run browser
+
+  performance-budgets:
+    name: Lighthouse budgets
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: tests/package-lock.json
+      - name: Install test tools
+        working-directory: tests
+        run: npm ci --no-audit --no-fund
+      - name: Lighthouse (3 runs per page, median against budgets)
+        working-directory: tests
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+        run: npm run lighthouse

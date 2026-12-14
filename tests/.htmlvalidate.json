@@ -1,0 +1,14 @@
+{
+  "extends": ["html-validate:recommended"],
+  "rules": {
+    "no-trailing-whitespace": "off",
+    "no-raw-characters": "off",
+    "no-inline-style": "off",
+    "tel-non-breaking": "off",
+    "long-title": "off",
+    "no-redundant-for": "off",
+    "aria-label-misuse": "off",
+    "empty-heading": "off",
+    "prefer-native-element": ["error", { "exclude": ["region", "button"] }]
+  }
+}

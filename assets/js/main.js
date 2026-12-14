@@ -50,6 +50,17 @@
     /* Click-to-load embeds (e.g. Google Maps): nothing is requested from the
        third party until the visitor asks for it.
     -------------------------------------------------------------------------*/
+    /* Keyboard support for non-native buttons (e.g. accordion headers that are
+       <div role="button">): Enter and Space activate them like a real button.
+    -------------------------------------------------------------------------*/
+    var keyboardButtons = function () {
+        $(document).on("keydown", 'div[role="button"], span[role="button"]', function (e) {
+            if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") {
+                e.preventDefault();
+                this.click();
+            }
+        });
+    };
     var clickToLoad = function () {
         $(document).on("click", "[data-embed-load]", function () {
             var $box = $(this).closest("[data-embed-src]");
@@ -218,7 +229,7 @@
         }
 
         function setActiveItem(index) {
-            $(".choose-item").removeClass("active").eq(index).addClass("active");
+            $(".choose-item").removeClass("active").attr("aria-pressed", "false").eq(index).addClass("active").attr("aria-pressed", "true");
         }
     };
     /* Open Menu
@@ -396,6 +407,7 @@
     $(function () {
         infiniteSlide();
         clickToLoad();
+        keyboardButtons();
         updateClock();
         cursorTrail();
         goTop();

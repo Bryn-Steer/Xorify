@@ -50,6 +50,7 @@
     <link rel="stylesheet" href="assets/css/bootstrap.min.css">
     <link rel="stylesheet" href="assets/css/swiper-bundle.min.css">
     <link rel="stylesheet" type="text/css" href="assets/css/styles.css">
+    <link rel="stylesheet" href="assets/css/growth-assessment.css">
 
     <!-- Favicon and Touch Icons -->
     <link rel="shortcut icon" href="assets/images/logo/favicon.svg">
@@ -822,107 +823,6 @@
 <!-- /section-faqs -->
         <!-- section-business-assessment -->
         <div id="business-assessment" class="section-business-assessment flat-spacing">
-            <style>
-                .section-business-assessment {
-                    position: relative;
-                    overflow: hidden;
-                }
-
-                .assessment-card,
-                .assessment-result {
-                    background: rgba(255, 255, 255, 0.04);
-                    border: 1px solid rgba(255, 255, 255, 0.12);
-                    border-radius: 24px;
-                    padding: 32px;
-                    height: 100%;
-                }
-
-                .assessment-question {
-                    margin-bottom: 22px;
-                }
-
-                .assessment-question label {
-                    display: block;
-                    margin-bottom: 10px;
-                }
-
-                .assessment-question input,
-                .assessment-question select {
-                    width: 100%;
-                    border: 1px solid rgba(255, 255, 255, 0.14);
-                    border-radius: 12px;
-                    padding: 14px 16px;
-                    background: rgba(255, 255, 255, 0.06);
-                    color: inherit;
-                    outline: none;
-                }
-
-                .assessment-question select option {
-                    color: #111;
-                }
-
-                .assessment-result {
-                    display: none;
-                }
-
-                .assessment-result.show {
-                    display: block;
-                }
-
-                .assessment-score {
-                    font-size: 44px;
-                    line-height: 1;
-                    font-weight: 700;
-                    margin-bottom: 12px;
-                }
-
-                .assessment-weakness {
-                    padding: 16px;
-                    border-radius: 14px;
-                    background: rgba(255, 255, 255, 0.06);
-                    margin-bottom: 12px;
-                }
-
-                .assessment-grid {
-                    display: grid;
-                    grid-template-columns: repeat(2, 1fr);
-                    gap: 14px;
-                    margin: 24px 0;
-                }
-
-                .assessment-metric {
-                    padding: 16px;
-                    border-radius: 14px;
-                    background: rgba(255, 255, 255, 0.06);
-                }
-
-                .assessment-metric span {
-                    display: block;
-                    opacity: 0.72;
-                    margin-bottom: 4px;
-                }
-
-                .assessment-metric strong {
-                    font-size: 20px;
-                }
-
-                .assessment-note {
-                    opacity: 0.72;
-                    font-size: 14px;
-                    margin-top: 18px;
-                }
-
-                @media (max-width: 768px) {
-                    .assessment-card,
-                    .assessment-result {
-                        padding: 24px;
-                    }
-
-                    .assessment-grid {
-                        grid-template-columns: 1fr;
-                    }
-                }
-            </style>
 
             <div class="container">
                 <div class="heading-section center mb-64">
@@ -1152,31 +1052,31 @@
                                 <input type="hidden" name="subject" value="New Xorify Website Enquiry">
                                 <input type="checkbox" name="botcheck" tabindex="-1" aria-hidden="true" style="display: none;">
                                 <h2 class="heading fw-semibold h4">Fill this form below</h2>
-                                <fieldset class="mb-21">
+                                <div class="mb-21">
                                     <label class="fw-semibold text-body-3 mb-20" for="name-about">Your Name</label>
                                     <input id="name-about" class="" type="text" name="name" placeholder="Enter your full name" required autocomplete="name">
-                                </fieldset>
-                                <fieldset class="mb-21">
+                                </div>
+                                <div class="mb-21">
                                     <label class="fw-semibold text-body-3 mb-20" for="email-about">Your E-mail</label>
                                     <input id="email-about" class="" type="email" name="email" placeholder="Enter your e-mail" required autocomplete="email">
-                                </fieldset>
-                                <fieldset class="mb-21">
+                                </div>
+                                <div class="mb-21">
                                     <label class="fw-semibold text-body-3 mb-20" for="phone-about">Your Phone</label>
                                     <input id="phone-about" class="" type="tel" name="phone" autocomplete="tel" placeholder="Enter your phone number" required>
-                                </fieldset>
-                                <fieldset class="mb-21">
+                                </div>
+                                <div class="mb-21">
                                     <label class="fw-semibold text-body-3 mb-20" for="service-required-about">Service Required</label>
                                     <select id="service-required-about" name="service_required" required>
                                         <option value="">Select a service</option>
                                         <option value="Growth Essential">Growth Essential</option>
                                         <option value="Scale Partner">Scale Partner</option>
                                     </select>
-                                </fieldset>
-                                <fieldset class="mb-18">
+                                </div>
+                                <div class="mb-18">
                                     <label class="fw-semibold text-body-3 mb-0" for="message-about">More About The Project</label>
                                     <textarea id="message-about" name="message" class="" placeholder="Tell us about your business, website goals, SEO needs or project requirements" required></textarea>
-                                </fieldset>
-                                <fieldset class="mb-21">
+                                </div>
+                                <div class="mb-21">
                                     <label class="d-flex align-items-start gap-12">
                                         <input
                                             type="checkbox"
@@ -1189,7 +1089,7 @@
                                             guidance and offers. I can unsubscribe at any time.
                                         </span>
                                     </label>
-                                </fieldset>
+                                </div>
                                 
                                 <p class="form-privacy text-body-3">
                                     We will use these details to respond to your enquiry.
@@ -1406,18 +1306,18 @@
             <div class="canvas-body">
                 <h3 class="title fw-semibold text-white h6">COLORS</h3>
                 <div class="settings-color list-choose mb-24">
-                    <button type="button" class="choose-item link-no-action active"></button>
-                    <button type="button" class="choose-item link-no-action"></button>
-                    <button type="button" class="choose-item link-no-action"></button>
-                    <button type="button" class="choose-item link-no-action"></button>
-                    <button type="button" class="choose-item link-no-action"></button>
-                    <button type="button" class="choose-item link-no-action"></button>
-                    <button type="button" class="choose-item link-no-action"></button>
-                    <button type="button" class="choose-item link-no-action"></button>
+                    <button type="button" class="choose-item link-no-action active" aria-label="Red (default) accent colour" aria-pressed="true"></button>
+                    <button type="button" class="choose-item link-no-action" aria-label="Yellow accent colour" aria-pressed="false"></button>
+                    <button type="button" class="choose-item link-no-action" aria-label="Orange accent colour" aria-pressed="false"></button>
+                    <button type="button" class="choose-item link-no-action" aria-label="Blue accent colour" aria-pressed="false"></button>
+                    <button type="button" class="choose-item link-no-action" aria-label="Green accent colour" aria-pressed="false"></button>
+                    <button type="button" class="choose-item link-no-action" aria-label="Purple accent colour" aria-pressed="false"></button>
+                    <button type="button" class="choose-item link-no-action" aria-label="Coral red accent colour" aria-pressed="false"></button>
+                    <button type="button" class="choose-item link-no-action" aria-label="Pink accent colour" aria-pressed="false"></button>
                 </div>
                 <h3 class="title fw-semibold text-white h6">CUSTOM CURSOR</h3>
                 <div>
-                    <input type="checkbox" id="cursor" class="tf-switch-check style-small">
+                    <input type="checkbox" id="cursor" class="tf-switch-check style-small" role="switch" aria-label="Custom cursor">
                 </div>
             </div>
         </div>

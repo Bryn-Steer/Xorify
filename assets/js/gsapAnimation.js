@@ -602,7 +602,9 @@
             gsapA2();
             changetext();
             animateBox();
-            techProgress();
+            gsap.utils.toArray(".progress-line").forEach((el) => {
+                el.style.width = el.dataset.progress + "%";
+            });
             return;
         }
         stackElement();
