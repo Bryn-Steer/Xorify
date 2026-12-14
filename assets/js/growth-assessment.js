@@ -34,8 +34,10 @@
 
         const recommendScale = scaleScore >= 7;
 
-        const packageName = recommendScale ? "Scale Partner" : "Growth Essential";
-        const packageCost = recommendScale ? 1199 * 12 : 850 * 12; // listed monthly prices (service.html)
+        // Listed package prices (index.html pricing section): Visibility £695/month,
+        // AI Automation £895/month. The fuller recommendation combines both.
+        const packageName = recommendScale ? "Visibility + AI Automation" : "Visibility";
+        const packageCost = recommendScale ? (695 + 895) * 12 : 695 * 12;
 
         let weaknessScore = 0;
         weaknessScore += 4 - websiteQuality;

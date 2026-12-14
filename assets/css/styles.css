@@ -10185,7 +10185,3 @@ button.close-mb-menu {
 .accordion-faq_item.style-1 .accordion-content .content .num {
   color: #6E6E77;
 }
-
-/* Pricing period note (service/work) */
-.section-pricing .pricing-note{margin:-48px 0 48px;max-width:640px}
-@media (max-width:991px){.section-pricing .pricing-note{margin:-40px 0 32px}}
