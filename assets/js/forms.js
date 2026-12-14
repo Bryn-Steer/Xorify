@@ -176,9 +176,13 @@
             var controller = window.AbortController ? new AbortController() : null;
             var timer = controller ? setTimeout(function () { controller.abort(); }, TIMEOUT_MS) : null;
 
+            var data = new FormData(form);
+            // Page the form was sent from, recorded with any marketing consent.
+            data.set("source_page", window.location.pathname);
+
             fetch(form.action, {
                 method: "POST",
-                body: new FormData(form),
+                body: data,
                 headers: { Accept: "application/json" },
                 signal: controller ? controller.signal : undefined
             })

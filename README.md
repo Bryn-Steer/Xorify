@@ -152,12 +152,14 @@ Recommended in the GA4 admin (owner action): mark `generate_lead` as a key event
 
 | Form | Where | Destination |
 |---|---|---|
-| Contact / enquiry | `index.html`, `about.html`, `service.html`, `work.html`, `contact.html` | Cloudflare Worker `xorifybrevo.brynsteer.workers.dev` (forwards to Brevo) |
+| Contact / enquiry | `index.html`, `about.html`, `service.html`, `work.html`, `contact.html` | Cloudflare Worker `xorifybrevo.brynsteer.workers.dev`, which emails the enquiry to the Xorify inbox through Brevo |
 | Enquiry | `service-single.html` (noindex, not in navigation) | Same Cloudflare Worker and `forms.js` handling as the other enquiry forms (moved from FormSubmit in Phase 3); also sends `business_name` |
 | Growth value assessment | `about.html`, `service.html`, `work.html`, `service-single.html` | Calculated in the browser. Nothing is sent |
 | Visibility quick check and health check | `index.html`, `business_visibility_health_*.html` | Calculated in the browser. The health check keeps its result in `sessionStorage` |
 
-Worker forms carry `data-ajax-form` and are handled by `assets/js/forms.js`: field-level accessible errors (focus moves to the first problem), honeypot (`botcheck`), no double submission, a 15-second timeout, a live status message and the `generate_lead` event. Without JavaScript the form still posts normally. The Worker's own validation and rate limiting could not be reviewed from this repository; see the Phase 2 report.
+Worker forms carry `data-ajax-form` and are handled by `assets/js/forms.js`: field-level accessible errors (focus moves to the first problem), honeypot (`botcheck`), no double submission, a 15-second timeout, a live status message and the `generate_lead` event. Without JavaScript the form still posts normally and the Worker replies with a plain page.
+
+Each marketing checkbox is sent with a hidden `consent_version` (currently `2026-12-14`), and `forms.js` adds `source_page`. The Worker subscribes someone only when the box is ticked **and** `consent_version` names wording it knows; it then uses Brevo double opt-in. **If you change the checkbox wording, add a new version to the Worker's `CONSENT_VERSIONS` and update `consent_version` on every form in the same release.** The Worker's source and configuration are not in this repository; they are documented in the form handler remediation report (14 Dec 2026).
 
 ## Security headers
 
