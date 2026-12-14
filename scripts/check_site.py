@@ -15,6 +15,7 @@ Checks
   - links opening a new tab carry rel="noopener"
   - every <img> has an alt attribute
   - JSON-LD blocks, vercel.json and sitemap.xml parse
+  - no Sass sources or source maps exist (styles.css is the single source of truth)
 """
 import glob
 import json
@@ -166,6 +167,12 @@ for css in glob.glob(os.path.join(ROOT, "assets", "**", "*.css"), recursive=True
             err(os.path.relpath(css, ROOT), f"broken url(): {ref}")
     if re.search(r"fonts\.(googleapis|gstatic)\.com", text):
         err(os.path.relpath(css, ROOT), "requests Google Fonts")
+
+# styles.css is edited directly. Sass sources were retired because compiling the
+# outdated copies overwrote production styles; block their return.
+for stray in glob.glob(os.path.join(ROOT, "**", "*.scss"), recursive=True) + glob.glob(os.path.join(ROOT, "assets", "css", "*.map")):
+    if "node_modules" not in stray:
+        err(os.path.relpath(stray, ROOT), "Sass/source-map file found; edit assets/css/styles.css directly")
 
 for w in warnings:
     print("warning:", w)

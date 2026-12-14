@@ -1,8 +1,11 @@
 {
     "recommendations": [
         "ritwickdey.liveserver",
-        "glenn2223.live-sass",
         "editorconfig.editorconfig",
         "deque-systems.vscode-axe-linter"
+    ],
+    "unwantedRecommendations": [
+        "glenn2223.live-sass",
+        "ritwickdey.live-sass"
     ]
 }

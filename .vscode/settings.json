@@ -7,7 +7,6 @@
         "**/.DS_Store": true
     },
     "search.exclude": {
-        "assets/css/styles.css.map": true,
         "assets/js/*.min.js": true,
         "assets/css/*.min.css": true,
         "assets/documents/**": true

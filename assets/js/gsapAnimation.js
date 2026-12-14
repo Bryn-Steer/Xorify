@@ -1,4 +1,5 @@
 (function ($) {
+    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     "use strict";
     // DOM Ready
 
@@ -252,7 +253,7 @@
                 let delay = el.dataset.delay ? parseFloat(el.dataset.delay) : 0;
                 toVars.delay = delay;
 
-                if (el.classList.contains("fadeUp") && !el.classList.contains("no-div")) {
+                if (el.classList.contains("fadeUp") && !el.classList.contains("no-div") && el.tagName !== "LI") {
                     wrapper = document.createElement("div");
                     wrapper.classList.add("overflow-hidden");
                     el.parentNode.insertBefore(wrapper, el);
@@ -591,6 +592,19 @@
     };
 
     var runAnimations = () => {
+        if (reduceMotion) {
+            // Reduced motion: show everything in place, skip scroll-linked and
+            // pointer-following effects, and make any remaining tweens instant.
+            gsap.globalTimeline.timeScale(100);
+            gsap.set(".effectFade", { autoAlpha: 1, clearProps: "transform" });
+            stackElement();
+            stackElement2();
+            gsapA2();
+            changetext();
+            animateBox();
+            techProgress();
+            return;
+        }
         stackElement();
         scrollSmooth();
         stackElement2();
@@ -613,7 +627,7 @@
         if (hash && $(hash).length) {
             setTimeout(() => {
                 gsap.to(window, {
-                    duration: 1,
+                    duration: reduceMotion ? 0 : 1,
                     scrollTo: hash,
                     ease: "power2.out",
                 });

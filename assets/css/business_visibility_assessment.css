@@ -956,3 +956,23 @@
     }
 
 }
+
+/* ---------------------------------------------------------------------------
+   Accessibility: text contrast (WCAG 2.2 AA 1.4.3)
+   The brand red stays as-is for fills, icons and large display text. Small text
+   uses a deeper shade of the same red on light backgrounds and a lighter tint on
+   dark ones, so every label reaches 4.5:1.
+--------------------------------------------------------------------------- */
+.visibility_check_label,
+.visibility_check_context_number,
+.visibility_question_category,
+.visibility_score_label,
+.visibility_score_status,
+.visibility_health_cta_label {
+    color: #cc2810;
+}
+
+.visibility_reality_check .visibility_reality_icon,
+.visibility_reality_check .visibility_reality_label {
+    color: #ff6e5a;
+}

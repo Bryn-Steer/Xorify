@@ -85,7 +85,6 @@ assets/
   fonts/fonts.css, fonts/files/   Self-hosted Urbanist and Roboto (SIL Open Font Licence)
   icon/icomoon/               Icon font. selection.json re-imports it into the IcoMoon app
   images/, documents/         Images and downloadable PDFs
-  scss/                       Original Sass sources (out of date, see below)
 scripts/check_site.py         Static checks
 vercel.json                   Security headers, cache headers and redirects for removed pages
 .vercelignore                 Development files that are never deployed
@@ -94,9 +93,11 @@ robots.txt, sitemap.xml       Search engine files
 
 ## Styles
 
-**Edit `assets/css/styles.css` directly.** The Sass sources in `assets/scss/` are out of date. Compiling them produces a stylesheet that differs from the live `styles.css` in about 150 lines. Do **not** run the old `sass assets/scss/app.scss assets/css/styles.css --watch` command: it would overwrite those changes.
+**`assets/css/styles.css` is the single source of truth. Edit it directly.**
 
-If you want to use Sass again, first bring the differences back into the `.scss` files, then confirm the compiled output matches the current `styles.css`.
+The site once had Sass sources (`assets/scss/`). They had drifted about 150 lines behind the live stylesheet, so compiling them would have silently overwritten production styles. They were removed in December 2026 (recoverable from git history before commit `080c492` if ever needed). `scripts/check_site.py` fails if any `.scss` file or CSS source map reappears, and the Live Sass Compiler extension is listed as unwanted in `.vscode/extensions.json`.
+
+Do not add a CSS build step without first making its output byte-identical to the current `styles.css`.
 
 ## Analytics and cookie consent
 

@@ -14,6 +14,8 @@
 
 (function ($) {
     "use strict";
+    // Honour the visitor's operating-system "reduce motion" setting (WCAG 2.3.3).
+    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     /* Go Top
     -------------------------------------------------------------------------*/
@@ -48,6 +50,7 @@
     /* Infinite Slide 
     -------------------------------------------------------------------------*/
     var infiniteSlide = function () {
+        if (reduceMotion) return;
         if ($(".infiniteSlide").length > 0) {
             $(".infiniteSlide").each(function () {
                 var $this = $(this);
@@ -58,7 +61,7 @@
                     speed: speed,
                     direction: style,
                     clone: clone,
-                    pauseonhover: false,
+                    pauseonhover: true,
                 });
             });
         }
@@ -202,14 +205,58 @@
     /* Open Menu
     -------------------------------------------------------------------------*/
     var openMbMenu = () => {
-        $(".open-mb-menu").on("click", function () {
-            $(".offcanvas-menu").addClass("show");
-            $("body").toggleClass("overflow-hidden");
+        // Accessible dialog behaviour: focus moves into the menu, Tab stays inside,
+        // Escape closes it, and focus returns to the button that opened it.
+        var $panel = $(".offcanvas-menu");
+        var $openBtn = $(".open-mb-menu");
+        var focusable = 'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])';
+
+        function openMenu() {
+            $panel.addClass("show");
+            $("body").addClass("overflow-hidden");
+            $openBtn.attr("aria-expanded", "true");
+            // The panel header fades in after 0.5s; focus once it is visible.
+            var $close = $panel.find(".close-mb-menu").first();
+            var tries = 0;
+            (function focusClose() {
+                $close.trigger("focus");
+                if (document.activeElement !== $close[0] && tries++ < 20) setTimeout(focusClose, 50);
+            })();
+        }
+
+        function closeMenu() {
+            if (!$panel.hasClass("show")) return;
+            $panel.removeClass("show");
+            $("body").removeClass("overflow-hidden");
+            $openBtn.attr("aria-expanded", "false").filter(":visible").first().trigger("focus");
+        }
+
+        $openBtn.on("click", function (e) {
+            e.preventDefault();
+            openMenu();
         });
 
-        $(".close-mb-menu").on("click", function () {
-            $(".offcanvas-menu").removeClass("show");
-            $("body").toggleClass("overflow-hidden");
+        $(".close-mb-menu").on("click", closeMenu);
+        $panel.on("click", ".mb-menu-link", closeMenu);
+
+        $(document).on("keydown", function (e) {
+            if (!$panel.hasClass("show")) return;
+            if (e.key === "Escape") {
+                closeMenu();
+                return;
+            }
+            if (e.key !== "Tab") return;
+            var $items = $panel.find(focusable).filter(":visible");
+            if (!$items.length) return;
+            var first = $items[0];
+            var last = $items[$items.length - 1];
+            if (e.shiftKey && document.activeElement === first) {
+                e.preventDefault();
+                last.focus();
+            } else if (!e.shiftKey && document.activeElement === last) {
+                e.preventDefault();
+                first.focus();
+            }
         });
     };
     /* switchprice
@@ -256,6 +303,12 @@
     };
     // counter
     var counter = function () {
+        if (reduceMotion) {
+          $(".counter .number").each(function () {
+            $(this).text($(this).data("to"));
+          });
+          return;
+        }
         if ($(document.body).hasClass("counter-scroll")) {
           var a = 0;
           $(window).scroll(function () {

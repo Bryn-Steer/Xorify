@@ -21,7 +21,7 @@
 
     --health-grey-900: #363636;
     --health-grey-700: #5f6063;
-    --health-grey-600: #747579;
+    --health-grey-600: #626367;
     --health-grey-500: #96979a;
     --health-grey-400: #b9babe;
     --health-grey-300: #d7d8db;
@@ -2928,4 +2928,47 @@ img {
 
     }
 
+}
+
+/* ---------------------------------------------------------------------------
+   Accessibility: text contrast (WCAG 2.2 AA 1.4.3)
+   The brand red stays as-is for fills, icons and large display text. Small text
+   uses a deeper shade of the same red on light backgrounds and a lighter tint on
+   dark ones, so every label reaches 4.5:1.
+--------------------------------------------------------------------------- */
+.health_eyebrow,
+.health_summary_number,
+.health_section_label,
+.health_total_score_status {
+    color: #cc2810;
+}
+
+.health_submit_section .health_section_label,
+.health_recommendation .health_section_label,
+.health_total_score .health_total_score_status {
+    color: #ff6e5a;
+}
+
+.skip-link {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 10000;
+    padding: 12px 20px;
+    border-radius: 999px;
+    background: #202020;
+    color: #ffffff;
+    font-weight: 600;
+    text-decoration: none;
+    transform: translateY(-200%);
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+    transform: none;
+}
+
+:focus-visible {
+    outline: 2px solid #cc2810;
+    outline-offset: 3px;
 }

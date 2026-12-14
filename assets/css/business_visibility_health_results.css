@@ -19,7 +19,7 @@
     --result-charcoal-light: #393939;
 
     --result-grey-dark: #55565a;
-    --result-grey: #737477;
+    --result-grey: #626367;
     --result-grey-light: #a4a5a8;
 
     --result-border: rgba(34, 34, 34, 0.08);
@@ -2263,4 +2263,46 @@ body[data_result_state="visibility"]
             1 !important;
     }
 
+}
+
+/* ---------------------------------------------------------------------------
+   Accessibility: text contrast (WCAG 2.2 AA 1.4.3)
+   The brand red stays as-is for fills, icons and large display text. Small text
+   uses a deeper shade of the same red on light backgrounds and a lighter tint on
+   dark ones, so every label reaches 4.5:1.
+--------------------------------------------------------------------------- */
+.results_eyebrow,
+.results_score_status,
+.results_section_label,
+.results_category_number,
+.results_step_label {
+    color: #cc2810;
+}
+
+.results_service_fit_grid .results_section_label {
+    color: #ff6e5a;
+}
+
+.skip-link {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 10000;
+    padding: 12px 20px;
+    border-radius: 999px;
+    background: #202020;
+    color: #ffffff;
+    font-weight: 600;
+    text-decoration: none;
+    transform: translateY(-200%);
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+    transform: none;
+}
+
+:focus-visible {
+    outline: 2px solid #cc2810;
+    outline-offset: 3px;
 }

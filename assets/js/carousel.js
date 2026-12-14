@@ -1,3 +1,5 @@
+var xorifyReduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 $(window).on("load", function () {
     $(".tf-swiper").each(function (index, element) {
         var $this = $(element);
@@ -34,7 +36,7 @@ $(window).on("load", function () {
         var loop = $this.data("loop") ?? false;
         var loopMd = $this.data("loop-md") ?? false;
         var effect = $this.data("effect") || "slide";
-        var atPlay = $this.data("auto"); // True || False
+        var atPlay = $this.data("auto") && !xorifyReduceMotion; // True || False
         var speed = $this.data("speed") || 800;
         var delay = $this.data("delay") || 1000;
         var direction = $this.data("direction") || "horizontal";
@@ -58,6 +60,7 @@ $(window).on("load", function () {
                 ? {
                       delay: delay,
                       disableOnInteraction: false,
+                      pauseOnMouseEnter: true,
                       pauseOnMouseEnter: true,
                   }
                 : false,
@@ -148,10 +151,13 @@ if ($(".section-testimonials").length > 0) {
         // speed: 800,
         spaceBetween: 10,
         centeredSlides: true,
-        autoplay: {
-            delay: 4000,
-            disableOnInteraction: false,
-        },
+        autoplay: xorifyReduceMotion
+            ? false
+            : {
+                  delay: 4000,
+                  disableOnInteraction: false,
+                  pauseOnMouseEnter: true,
+              },
         speed: 700,
     });
 

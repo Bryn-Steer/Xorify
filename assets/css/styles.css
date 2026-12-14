@@ -35,14 +35,14 @@
   --white: #ffffff;
   --black: #000000;
   --primary: #09090B;
-  --secondary: #71717A;
+  --secondary: #67676F;
   --brand: #FD3A25;
   --neutral-50: #FAFAFA;
   --neutral-100: #F4F4F5;
   --neutral-200: #E4E4E7;
   --neutral-300: #D4D4D8;
   --neutral-400: #A1A1AA;
-  --neutral-500: #71717A;
+  --neutral-500: #67676F;
   --neutral-600: #52525B;
   --neutral-700: #3F3F46;
   --neutral-800: #27272A;
@@ -2531,7 +2531,8 @@ header.header-sticky {
   flex-wrap: wrap;
   gap: 8px;
 }
-.list-tags a {
+.list-tags a,
+.list-tags .tags-item {
   display: flex;
   align-items: center;
   padding: 7px 15px;
@@ -4692,12 +4693,14 @@ button.animate-btn::after,
   fill: var(--brand);
 }
 .section-hero .content-wrap .title {
+  margin-top: 0;
   margin-bottom: 33px;
 }
 .section-hero .content-wrap .title .title2 {
   margin-top: 13px;
 }
 .section-hero .content-wrap .title-icon {
+  display: block;
   position: relative;
   height: 155px;
 }
@@ -9797,7 +9800,6 @@ footer .footer-bottom::before {
   }
 }
 
-/*# sourceMappingURL=styles.css.map */
 
 /* ---------------------------------------------------------------------------
    Performance and accessibility additions (December 2026).
@@ -9816,4 +9818,115 @@ footer .footer-bottom::before {
    wherever CSS sets only the width. Zero specificity so any existing rule wins. */
 :where(img[width][height]) {
   height: auto;
+}
+
+/* ---------------------------------------------------------------------------
+   Accessibility: text contrast (WCAG 2.2 AA 1.4.3)
+   The brand red stays as-is for fills, icons and large display text. Small text
+   uses a deeper shade of the same red on light backgrounds and a lighter tint on
+   dark ones, so every label reaches 4.5:1.
+--------------------------------------------------------------------------- */
+:root {
+  --brand-text: #CC2810;
+}
+
+[data-color-primary]:not([data-color-primary=color-primary-1]) {
+  --brand-text: var(--brand);
+}
+
+.item-link:hover,
+.item-link.active,
+.heading-section .heading-sub,
+.section-hero .content-wrap .sub,
+.wg-pagination .pagination-item.active,
+.wg-pagination .pagination-item:hover {
+  color: var(--brand-text) !important;
+}
+
+/* Large display numerals (72px+) need 3:1. */
+.process-card .number .text-neutral-400 {
+  color: var(--neutral-500) !important;
+}
+
+.process-card .number .text-neutral-200,
+.counter.text-neutral-200 {
+  color: #85858E !important;
+}
+
+/* Blog article headline: sits closer to its meta line than the column gap. */
+.blog-single-wrap .blog-single-title {
+  margin-bottom: -24px;
+}
+
+/* ---------------------------------------------------------------------------
+   Accessibility: mobile menu
+   The closed panel sits off-screen; hide it from keyboard and screen readers
+   until it opens. Menu controls are real buttons.
+--------------------------------------------------------------------------- */
+.offcanvas-menu {
+  visibility: hidden;
+}
+
+.offcanvas-menu.show {
+  visibility: visible;
+}
+
+button.open-mb-menu {
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+button.close-mb-menu {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+}
+
+/* ---------------------------------------------------------------------------
+   Accessibility: reduced motion (WCAG 2.3.3) and focus visibility (2.4.7, 2.4.13)
+--------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  #trail {
+    display: none !important;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid #CC2810 !important;
+  outline-offset: 3px !important;
+}
+
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 10000;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: #202020;
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: none;
+  color: #ffffff;
 }
