@@ -444,7 +444,8 @@ def footer():
 '''
 
 
-PLACEHOLDER = re.compile(r"<!--\s*@([a-z-]+)(?::([^>]*?))?\s*-->")
+# Arguments may contain inline HTML such as <em>, so match lazily up to the closing "-->".
+PLACEHOLDER = re.compile(r"<!--\s*@([a-z-]+)(?::(.*?))?\s*-->")
 
 
 def project_index(arg):
@@ -478,6 +479,8 @@ def render(meta, body, name):
     body = re.sub(r'<(p|div|section)\b[^>]*\bdata-case="([a-z0-9-]+)"[^>]*>.*?</\1>',
                   lambda m: m.group(0) if published(m.group(2)) else "", body, flags=re.S)
     body = PLACEHOLDER.sub(lambda m: PARTIALS[m.group(1)](m.group(2) or ""), body)
+    if "<!-- @" in body:
+        raise SystemExit(f"{name}: unexpanded placeholder: {body[body.index('<!-- @'):][:80]}")
     if "data-ajax-form" in body:
         meta = dict(meta, js=list(meta.get("js", [])) + ["assets/js/forms.js"])
     return (head(meta, name) + "\n" + header(meta.get("nav")) +
@@ -518,7 +521,29 @@ def article_page(p, i):
     return meta, body
 
 
+# Old production addresses that redirect to a case study (see vercel.json). Each build points them at the
+# case study when it is published, otherwise at the Work page, so no redirect ends on a removed page.
+CASE_REDIRECTS = {"/work-single.html": "mulino", "/work-single-2.html": "145"}
+
+
+def sync_redirects():
+    path = os.path.join(ROOT, "vercel.json")
+    with open(path, encoding="utf-8") as f:
+        text = f.read()
+    for source, slug in CASE_REDIRECTS.items():
+        dest = f"/case-{slug}.html" if published(slug) else "/work.html"
+        text, n = re.subn(r'("source": "' + re.escape(source) + r'",\s*"destination": )"[^"]*"', r'\g<1>"' + dest + '"', text)
+        if n != 1:
+            raise SystemExit(f"vercel.json: redirect for {source} not found")
+    json.loads(text)
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
+
+
 def main():
+    if RELEASE and not any(PERMISSION[c] for c in CASE_ORDER):
+        print("WARNING: no case study has publication permission; the Work page and home proof section will be empty.")
+    sync_redirects()
     outputs = {}
     pages_dir = os.path.join(SRC, "pages")
     for fn in sorted(os.listdir(pages_dir)):
