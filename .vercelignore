@@ -1,0 +1,10 @@
+# Files kept in the repository for development but never deployed.
+# Patterns are anchored with a leading slash so they only match at the project root.
+/README.md
+/.editorconfig
+/.github
+/.vscode
+/scripts
+/assets/scss
+/assets/css/styles.css.map
+/assets/icon/icomoon/selection.json
