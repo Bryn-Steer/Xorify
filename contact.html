@@ -44,7 +44,7 @@
     <canvas class="cursor-trail" id="trail" style="display: none;"></canvas>
 
     <!-- Scroll Top -->
-    <button id="goTop">
+    <button id="goTop" type="button" aria-label="Back to top">
         <span class="border-progress"></span>
         <span class="ic-wrap">
             <span class="icon icon-long-arrow-alt-up-solid"></span>
@@ -64,7 +64,7 @@
                 <div class="box-navigation">
                     <ul class="nav-menu-main">
                         <li class="sub-menu-item">
-                            <a href="index.html" class="item-link link1 active">Home</a>
+                            <a href="index.html" class="item-link link1">Home</a>
                         </li>
                         <li class="menu-item">
                             <a href="about.html" class="item-link link1">About</a>
@@ -79,7 +79,7 @@
                             <a href="blog-two-columns.html" class="item-link link1">FYI</a>
                         </li>
                         <li class="menu-item">
-                            <a href="contact.html" class="item-link link1">Contact</a>
+                            <a href="contact.html" class="item-link link1 active" aria-current="page">Contact</a>
                         </li>
                     </ul>
                 </div>
@@ -167,12 +167,6 @@
                                     <p class="text effectFade fadeUp">Tell us about your website, SEO or digital growth project. Xorify helps small businesses create premium online experiences designed to improve trust, visibility and customer enquiries.</p>
                                 </div>
                                 <div class="tf-social-1 gap-24 effectFade fadeRotateX">
-                                    <a href="https://x.com/" target="_blank" rel="noopener noreferrer" class="text-body-1 fw-semibold">
-                                        Twitter / X
-                                        <div class="social-item">
-                                            <i class="icon icon-twitter-x"></i>
-                                        </div>
-                                    </a>
                                     <a href="https://www.facebook.com/profile.php?id=61591509833977" target="_blank" rel="noopener noreferrer" class="text-body-1 fw-semibold">
                                         Facebook
                                         <div class="social-item">
@@ -193,22 +187,24 @@
                                 id="xorify-contact-form"
                                 action="https://xorifybrevo.brynsteer.workers.dev/"
                                 method="POST"
+                                data-ajax-form
+                                data-form-name="contact-contact"
                                 class="form-contact m-0 effectFade fadeUp">
                                 <input type="hidden" name="access_key" value="4c12ae0e-597e-4f3c-b7c2-e022b4ea0b84">
                                 <input type="hidden" name="subject" value="New Xorify Website Enquiry">
-                                <input type="checkbox" name="botcheck" style="display: none;">
+                                <input type="checkbox" name="botcheck" tabindex="-1" aria-hidden="true" style="display: none;">
                                 <h2 class="heading fw-semibold h4">Fill this form below</h2>
                                 <fieldset class="mb-21">
                                     <label class="fw-semibold text-body-3 mb-20" for="name-contact">Your Name</label>
-                                    <input id="name-contact" class="" type="text" name="name" placeholder="Enter your full name" required>
+                                    <input id="name-contact" class="" type="text" name="name" placeholder="Enter your full name" required autocomplete="name">
                                 </fieldset>
                                 <fieldset class="mb-21">
                                     <label class="fw-semibold text-body-3 mb-20" for="email-contact">Your E-mail</label>
-                                    <input id="email-contact" class="" type="email" name="email" placeholder="Enter your e-mail" required>
+                                    <input id="email-contact" class="" type="email" name="email" placeholder="Enter your e-mail" required autocomplete="email">
                                 </fieldset>
                                 <fieldset class="mb-21">
                                     <label class="fw-semibold text-body-3 mb-20" for="phone-contact">Your Phone</label>
-                                    <input id="phone-contact" class="" type="text" name="phone" placeholder="Enter your phone number" required>
+                                    <input id="phone-contact" class="" type="tel" name="phone" autocomplete="tel" placeholder="Enter your phone number" required>
                                 </fieldset>
                                 <fieldset class="mb-18">
                                     <label class="fw-semibold text-body-3 mb-0" for="message-contact">More About The Project</label>
@@ -229,6 +225,10 @@
                                     </label>
                                 </fieldset>
                                 
+                                <p class="form-privacy text-body-3">
+                                    We will use these details to respond to your enquiry.
+                                    See our <a href="privacy.html">Privacy Policy</a> for how we handle your information.
+                                </p>
                                 <button type="submit" class="tf-btn w-100">Submit Message</button>
 
                                 <div
@@ -246,11 +246,13 @@
         <!-- /section-contact -->
         <!-- map -->
         <div class="wg-map">
-            <iframe
-                title="Map of the United Kingdom"
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d9478108.126193948!2d-4.4737716!3d54.55127985!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x25a3b1142c791a9%3A0xc4f8a0433288257a!2sUnited%20Kingdom!5e0!3m2!1sen!2suk!4v1780853245949!5m2!1sen!2suk"
-                height="660" style="border:0;" allowfullscreen="" loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade"></iframe>
+            <div class="map-consent" data-embed-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d9478108.126193948!2d-4.4737716!3d54.55127985!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x25a3b1142c791a9%3A0xc4f8a0433288257a!2sUnited%20Kingdom!5e0!3m2!1sen!2suk!4v1780853245949!5m2!1sen!2suk" data-embed-title="Map of the United Kingdom">
+                <div class="map-consent__inner">
+                    <p class="h5 fw-semibold mb-8">Map of the United Kingdom</p>
+                    <p class="text-body-3 mb-20">The map is provided by Google Maps. Loading it shares your IP address with Google and may set Google cookies.</p>
+                    <button type="button" class="tf-btn" data-embed-load>Show map</button>
+                </div>
+            </div>
         </div>
         <!-- /map -->
         <!-- section-faqs -->
@@ -469,15 +471,23 @@
                         <li>
                             <a href="contact.html" class="fw-semibold link-underline link1">Contact</a>
                         </li>
-                        <li>
-                            <a href="#cookie-settings" data-cookie-settings class="fw-semibold link-underline link1">Cookies</a>
-                        </li>
                     </ul>
                     <p class="text-secondary coppy-rights text-center">© 2026 Xorify. All Rights Reserved.</p>
                     <a href="#" class="action-go-top d-flex gap-8 align-items-center justify-content-end link1">
                         <span class="fw-semibold">Back to top</span>
                         <i class="icon icon-long-arrow-alt-up-solid fs-20"></i>
                     </a>    
+                </div>
+                <div class="footer-legal">
+                    <ul class="footer-legal-links">
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="cookies.html">Cookie Policy</a></li>
+                        <li><a href="#cookie-settings" data-cookie-settings>Cookie settings</a></li>
+                        <li><a href="terms.html">Terms of Use</a></li>
+                        <li><a href="accessibility.html">Accessibility</a></li>
+                        <li><a href="sitemap.html">Sitemap</a></li>
+                    </ul>
+                    <p class="footer-company">XORIFY LTD. Registered in England and Wales, company number 16316372. Registered office: 19 Bryn Meadows, Newtown, SY16 2DS, United Kingdom.</p>
                 </div>
             </div>
         </footer>
@@ -503,7 +513,7 @@
     <ul class="nav-ul-mb" id="mobile-menu">
         <li>
             <div class="item">
-                <a href="index.html" class="mb-menu-link text-display-1 active">
+                <a href="index.html" class="mb-menu-link text-display-1">
                     <span class="text">Home</span>
                 </a>
             </div>
@@ -543,7 +553,7 @@
 
         <li>
             <div class="item">
-                <a href="contact.html" class="mb-menu-link text-display-1">
+                <a href="contact.html" class="mb-menu-link text-display-1 active" aria-current="page">
                     <span class="text">Contact</span>
                 </a>
             </div>
@@ -635,58 +645,7 @@
     <script defer src="assets/js/gsapAnimation.js"></script>
 
     <script defer src="assets/js/main.js"></script>
-    <script>
-    document.addEventListener("DOMContentLoaded", () => {
-        const form = document.querySelector(".form-contact");
-
-        if (!form) {
-            return;
-        }
-
-        const status = form.querySelector('[role="status"]');
-        const button = form.querySelector('button[type="submit"]');
-
-        if (!status || !button) {
-            return;
-        }
-
-        form.addEventListener("submit", async event => {
-            event.preventDefault();
-
-            const originalButtonText = button.textContent;
-
-            button.disabled = true;
-            button.textContent = "Sending...";
-            status.textContent = "";
-
-            try {
-                const response = await fetch(form.action, {
-                    method: "POST",
-                    body: new FormData(form)
-                });
-
-                const result = await response.json();
-
-                if (!response.ok || !result.success) {
-                    throw new Error(
-                        result.message || "Your message could not be sent."
-                    );
-                }
-
-                status.textContent =
-                    result.message || "Thank you. Your enquiry has been received.";
-
-                form.reset();
-            } catch (error) {
-                status.textContent =
-                    error.message || "Something went wrong. Please try again.";
-            } finally {
-                button.disabled = false;
-                button.textContent = originalButtonText;
-            }
-        });
-    });
-    </script>
+    <script defer src="assets/js/forms.js"></script>
 
 </body>
 

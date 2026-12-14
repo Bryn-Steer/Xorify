@@ -47,6 +47,25 @@
             $("html, body").animate({ scrollTop: 0 }, 100);
         });
     };
+    /* Click-to-load embeds (e.g. Google Maps): nothing is requested from the
+       third party until the visitor asks for it.
+    -------------------------------------------------------------------------*/
+    var clickToLoad = function () {
+        $(document).on("click", "[data-embed-load]", function () {
+            var $box = $(this).closest("[data-embed-src]");
+            var frame = document.createElement("iframe");
+            frame.src = $box.data("embed-src");
+            frame.title = $box.data("embed-title") || "Embedded content";
+            frame.loading = "lazy";
+            frame.referrerPolicy = "strict-origin-when-cross-origin";
+            frame.setAttribute("allowfullscreen", "");
+            frame.style.border = "0";
+            frame.style.width = "100%";
+            frame.style.height = "100%";
+            $box.empty().append(frame).addClass("is-loaded");
+            frame.focus();
+        });
+    };
     /* Infinite Slide 
     -------------------------------------------------------------------------*/
     var infiniteSlide = function () {
@@ -376,6 +395,7 @@
     // Dom Ready
     $(function () {
         infiniteSlide();
+        clickToLoad();
         updateClock();
         cursorTrail();
         goTop();

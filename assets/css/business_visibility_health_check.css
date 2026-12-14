@@ -2972,3 +2972,26 @@ img {
     outline: 2px solid #cc2810;
     outline-offset: 3px;
 }
+
+.health_legal {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 20px;
+    padding: 0 30px 28px;
+    font-size: 14px;
+    text-align: center;
+}
+
+.health_legal a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.health_legal p {
+    flex-basis: 100%;
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: #626367;
+}

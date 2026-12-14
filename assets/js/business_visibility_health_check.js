@@ -961,6 +961,13 @@
                 );
 
 
+                if (typeof window.xorifyTrack === "function") {
+                    window.xorifyTrack("assessment_complete", {
+                        assessment: "visibility_health_check"
+                    });
+                }
+
+
                 return true;
 
             } catch (error) {

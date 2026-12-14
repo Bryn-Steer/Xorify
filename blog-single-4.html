@@ -45,7 +45,7 @@
     <canvas class="cursor-trail" id="trail" style="display: none;"></canvas>
 
     <!-- Scroll Top -->
-    <button id="goTop">
+    <button id="goTop" type="button" aria-label="Back to top">
         <span class="border-progress"></span>
         <span class="ic-wrap">
             <span class="icon icon-long-arrow-alt-up-solid"></span>
@@ -65,7 +65,7 @@
                 <div class="box-navigation">
                     <ul class="nav-menu-main">
                         <li class="sub-menu-item">
-                            <a href="index.html" class="item-link link1 active">Home</a>
+                            <a href="index.html" class="item-link link1">Home</a>
                         </li>
                         <li class="menu-item">
                             <a href="about.html" class="item-link link1">About</a>
@@ -77,7 +77,7 @@
                             <a href="work.html" class="item-link link1">Portfolio</a>
                         </li>
                         <li class="sub-menu-item">
-                            <a href="blog-two-columns.html" class="item-link link1">FYI</a>
+                            <a href="blog-two-columns.html" class="item-link link1 active" aria-current="true">FYI</a>
                         </li>
                         <li class="menu-item">
                             <a href="contact.html" class="item-link link1">Contact</a>
@@ -383,15 +383,23 @@
                         <li>
                             <a href="contact.html" class="fw-semibold link-underline link1">Contact</a>
                         </li>
-                        <li>
-                            <a href="#cookie-settings" data-cookie-settings class="fw-semibold link-underline link1">Cookies</a>
-                        </li>
                     </ul>
                     <p class="text-secondary coppy-rights text-center">© 2026 Xorify. All Rights Reserved.</p>
                     <a href="#" class="action-go-top d-flex gap-8 align-items-center justify-content-end link1">
                         <span class="fw-semibold">Back to top</span>
                         <i class="icon icon-long-arrow-alt-up-solid fs-20"></i>
                     </a>    
+                </div>
+                <div class="footer-legal">
+                    <ul class="footer-legal-links">
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="cookies.html">Cookie Policy</a></li>
+                        <li><a href="#cookie-settings" data-cookie-settings>Cookie settings</a></li>
+                        <li><a href="terms.html">Terms of Use</a></li>
+                        <li><a href="accessibility.html">Accessibility</a></li>
+                        <li><a href="sitemap.html">Sitemap</a></li>
+                    </ul>
+                    <p class="footer-company">XORIFY LTD. Registered in England and Wales, company number 16316372. Registered office: 19 Bryn Meadows, Newtown, SY16 2DS, United Kingdom.</p>
                 </div>
             </div>
         </footer>
@@ -415,7 +423,7 @@
     <ul class="nav-ul-mb" id="mobile-menu">
         <li>
             <div class="item">
-                <a href="index.html" class="mb-menu-link text-display-1 active">
+                <a href="index.html" class="mb-menu-link text-display-1">
                     <span class="text">Home</span>
                 </a>
             </div>
@@ -447,7 +455,7 @@
 
         <li>
             <div class="item">
-                <a href="blog-two-columns.html" class="mb-menu-link text-display-1">
+                <a href="blog-two-columns.html" class="mb-menu-link text-display-1 active" aria-current="true">
                     <span class="text">FYI</span>
                 </a>
             </div>

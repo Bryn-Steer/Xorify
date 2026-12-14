@@ -269,11 +269,24 @@
        QUESTION INTERACTION
        ===================================================== */
 
+    let engagementTracked = false;
+
+    const trackEngagement = () => {
+        if (engagementTracked || typeof window.xorifyTrack !== "function") return;
+        engagementTracked = true;
+        window.xorifyTrack("assessment_start", { assessment: "visibility_quick_check" });
+    };
+
     questions.forEach(question => {
 
         question.addEventListener(
             "change",
             updateAssessment
+        );
+
+        question.addEventListener(
+            "change",
+            trackEngagement
         );
 
     });

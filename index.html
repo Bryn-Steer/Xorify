@@ -48,7 +48,7 @@
     <canvas class="cursor-trail" id="trail" style="display: none;"></canvas>
 
     <!-- Scroll Top -->
-    <button id="goTop">
+    <button id="goTop" type="button" aria-label="Back to top">
         <span class="border-progress"></span>
         <span class="ic-wrap">
             <span class="icon icon-long-arrow-alt-up-solid"></span>
@@ -68,7 +68,7 @@
                 <div class="box-navigation">
                     <ul class="nav-menu-main">
                         <li class="sub-menu-item">
-                            <a href="index.html" class="item-link link1 active">Home</a>
+                            <a href="index.html" class="item-link link1 active" aria-current="page">Home</a>
                         </li>
                         <li class="menu-item">
                             <a href="about.html" class="item-link link1">About</a>
@@ -2282,22 +2282,24 @@
                                 id="xorify-contact-form"
                                 action="https://xorifybrevo.brynsteer.workers.dev/"
                                 method="POST"
+                                data-ajax-form
+                                data-form-name="contact-index"
                                 class="form-contact m-0 effectFade fadeUp">
                                 <input type="hidden" name="access_key" value="4c12ae0e-597e-4f3c-b7c2-e022b4ea0b84">
                                 <input type="hidden" name="subject" value="New Xorify Website Enquiry">
-                                <input type="checkbox" name="botcheck" style="display: none;">
+                                <input type="checkbox" name="botcheck" tabindex="-1" aria-hidden="true" style="display: none;">
                                 <h3 class="heading fw-semibold h4">Fill this form below</h3>
                                 <fieldset class="mb-21">
                                     <label class="fw-semibold text-body-3 mb-20" for="name-index">Your Name</label>
-                                    <input id="name-index" class="" type="text" name="name" placeholder="Enter your full name" required>
+                                    <input id="name-index" class="" type="text" name="name" placeholder="Enter your full name" required autocomplete="name">
                                 </fieldset>
                                 <fieldset class="mb-21">
                                     <label class="fw-semibold text-body-3 mb-20" for="email-index">Your E-mail</label>
-                                    <input id="email-index" class="" type="email" name="email" placeholder="Enter your e-mail" required>
+                                    <input id="email-index" class="" type="email" name="email" placeholder="Enter your e-mail" required autocomplete="email">
                                 </fieldset>
                                 <fieldset class="mb-21">
                                     <label class="fw-semibold text-body-3 mb-20" for="phone-index">Your Phone</label>
-                                    <input id="phone-index" class="" type="text" name="phone" placeholder="Enter your phone number" required>
+                                    <input id="phone-index" class="" type="tel" name="phone" autocomplete="tel" placeholder="Enter your phone number" required>
                                 </fieldset>
                                 <fieldset class="mb-21">
                                     <label class="fw-semibold text-body-3 mb-20" for="service-required-index">Service Required</label>
@@ -2326,6 +2328,10 @@
                                     </label>
                                 </fieldset>
                                 
+                                <p class="form-privacy text-body-3">
+                                    We will use these details to respond to your enquiry.
+                                    See our <a href="privacy.html">Privacy Policy</a> for how we handle your information.
+                                </p>
                                 <button type="submit" class="tf-btn w-100">Submit Message</button>
 
                                 <div
@@ -2398,15 +2404,23 @@
                         <li>
                             <a href="contact.html" class="fw-semibold link-underline link1">Contact</a>
                         </li>
-                        <li>
-                            <a href="#cookie-settings" data-cookie-settings class="fw-semibold link-underline link1">Cookies</a>
-                        </li>
                     </ul>
                     <p class="text-secondary coppy-rights text-center">© 2026 Xorify. All Rights Reserved.</p>
                     <a href="#" class="action-go-top d-flex gap-8 align-items-center justify-content-end link1">
                         <span class="fw-semibold">Back to top</span>
                         <i class="icon icon-long-arrow-alt-up-solid fs-20"></i>
                     </a>    
+                </div>
+                <div class="footer-legal">
+                    <ul class="footer-legal-links">
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="cookies.html">Cookie Policy</a></li>
+                        <li><a href="#cookie-settings" data-cookie-settings>Cookie settings</a></li>
+                        <li><a href="terms.html">Terms of Use</a></li>
+                        <li><a href="accessibility.html">Accessibility</a></li>
+                        <li><a href="sitemap.html">Sitemap</a></li>
+                    </ul>
+                    <p class="footer-company">XORIFY LTD. Registered in England and Wales, company number 16316372. Registered office: 19 Bryn Meadows, Newtown, SY16 2DS, United Kingdom.</p>
                 </div>
             </div>
         </footer>
@@ -2432,7 +2446,7 @@
     <ul class="nav-ul-mb" id="mobile-menu">
         <li>
             <div class="item">
-                <a href="index.html" class="mb-menu-link text-display-1 active">
+                <a href="index.html" class="mb-menu-link text-display-1 active" aria-current="page">
                     <span class="text">Home</span>
                 </a>
             </div>
@@ -2564,12 +2578,10 @@
     <script defer src="assets/js/gsapAnimation.js"></script>
 
     <script defer src="assets/js/main.js"></script>
+    <script defer src="assets/js/forms.js"></script>
     <script defer src="assets/js/pricing.js"></script>
     <script defer src="assets/js/business_visibility_assessment.js"></script>
 
-    <script>
-        
-    </script>
 
 </body>
 
