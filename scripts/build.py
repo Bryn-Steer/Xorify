@@ -74,7 +74,10 @@ CASES = {
 # built for the protected preview only: noindex, left out of sitemap.xml, and dropped entirely by
 #   python3 scripts/build.py --release
 PERMISSION = {"carrington": False, "blackstar": False, "mulino": False, "145": False,
-              "mobile-tyres": False, "decent": False, "gleam-team": False}
+              "mobile-tyres": False, "decent": False, "gleam-team": False,
+              # Harris Landscapes and Othryx, carried over from the original site: no delivery records
+              # in the project files yet. Set True once the owner confirms the names and the work.
+              "more-projects": False}
 RELEASE = "--release" in __import__("sys").argv
 CASE_ORDER = ["carrington", "blackstar", "mulino", "145", "mobile-tyres", "decent", "gleam-team"]
 

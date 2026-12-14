@@ -583,3 +583,10 @@ table.compare{width:100%;border-collapse:collapse;min-width:640px;font-size:.968
 @media (max-width:899px){.index .th{aspect-ratio:16/9}.type-panel--mini{padding:20px}.type-panel--mini .t{font-size:clamp(1.6rem,7vw,2.4rem)}}
 .section--credits{padding-top:var(--s5)}
 .case-visual{padding-bottom:var(--s3);display:flow-root}.case-visual .caption{margin-bottom:0}
+/* Consent banner (markup from analytics.js): brand type and colours; Reject and Accept stay equally prominent.
+   On wide screens it sits bottom-right, clear of the hero's calls to action. */
+body .xc-banner{background:var(--ivory);color:var(--ink);font-family:var(--sans);border-radius:14px;box-shadow:0 0 0 1px rgba(10,17,19,.08),0 18px 50px -12px rgba(0,0,0,.45)}
+body .xc-banner .xc-title{font-family:var(--serif);font-weight:400;font-size:1.35rem;line-height:1.1;margin-bottom:8px}
+body .xc-btn{background:var(--ink);font-weight:500}
+body .xc-btn:hover{background:var(--red-deep)}
+@media (min-width:1024px){body .xc-banner{left:auto;right:24px;bottom:24px}}
