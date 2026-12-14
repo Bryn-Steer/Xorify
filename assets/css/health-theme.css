@@ -1,0 +1,40 @@
+/* Brings the Business Visibility Health Check and its results page into the
+   site's design system. Loaded after the tools' own stylesheets. */
+:root{
+  --health-orange:#FF3B27; --health-orange-deep:#B8230D;
+  --health-black:#0A1113; --health-charcoal:#111B1E; --health-charcoal-soft:#1A272B;
+  --health-page:#F8F6F0; --health-panel:#F2EEE4; --health-panel-light:#F8F6F0;
+  --health-radius-small:2px; --health-radius-medium:2px; --health-radius-large:2px; --health-radius-xl:2px;
+  --health-shadow-small:none; --health-shadow-card:none; --health-shadow-raised:none; --health-shadow-button:none;
+  --health-border:rgba(10,17,19,.14); --health-border-strong:rgba(10,17,19,.24);
+  --result-orange:#FF3B27; --result-orange-dark:#B8230D;
+  --result-black:#0A1113; --result-charcoal:#111B1E; --result-charcoal-light:#1A272B;
+  --result-page:#F8F6F0; --result-panel:#F2EEE4; --result-panel-light:#F8F6F0;
+  --result-radius-small:2px; --result-radius-medium:2px; --result-radius-large:2px; --result-radius-xl:2px;
+  --result-shadow-soft:none; --result-shadow-card:none; --result-shadow-raised:none; --result-shadow-button:none;
+  --result-border:rgba(10,17,19,.14); --result-border-strong:rgba(10,17,19,.24);
+}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink)}
+main [class*="_title"]{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-height:1.02}
+main [class*="_eyebrow"]{font-family:var(--mono);font-weight:400;letter-spacing:.16em}
+/* The tools' stylesheets remove button borders; restore the site's buttons. */
+.btn{border:1px solid var(--ink)}
+.btn--accent{border-color:var(--red)}
+.btn--ghost{border-color:currentColor}
+.menu-btn{border:1px solid var(--rule-d)}
+/* Flat, editorial surfaces: remove the decorative glows and gradients. */
+.health_hero,.health_form_section,.health_closing_inner,.health_priority_item,.health_results,.health_question.is_answered,.health_category_result.is_priority,
+.results_hero,.results_category_card,.results_category_card.is_priority,.results_final_panel,.results_next_steps_panel,.results_priorities{background-image:none!important}
+.health_hero{background-color:var(--ivory)!important}
+.results_hero{background-color:var(--ivory)!important}
+.health_hero::before,.health_hero::after,.health_form_section::after,.health_closing_inner::after,.health_priority_item::after,.health_submit_section::before,.health_recommendation::before,
+.results_hero::before,.results_hero::after,.results_category_card::after,.results_final_panel::after,.results_priority_card::after,.results_score_panel::after,.results_service_fit_grid::before{background-image:none!important;box-shadow:none!important}
+.health_progress_bar,.health_category_bar,.results_category_bar{background-image:none!important;background-color:var(--red)!important}
+.health_closing_inner,.results_final_panel{background-color:var(--ivory)!important}
+main [class*="health_"],main [class*="results_"]{border-radius:2px}
+main [class*="health_"] h2,main [class*="results_"] h2,main [class*="health_"] h3,main [class*="results_"] h3{font-family:var(--serif);font-weight:400;letter-spacing:-.01em}
+/* Contrast: dark text on the bright red, deeper status colours. */
+.health_submit_button,#results_primary_cta{color:var(--ink)!important}
+:root{--result-green:#1F6B44;--result-amber:#80530F}
+body[data_result_state="visibility"] #results_score_status{color:var(--red-deep)!important}
+#results_score_status{color:var(--ink)}

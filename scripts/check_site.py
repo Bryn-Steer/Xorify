@@ -172,7 +172,7 @@ for css in glob.glob(os.path.join(ROOT, "assets", "**", "*.css"), recursive=True
 # outdated copies overwrote production styles; block their return.
 for stray in glob.glob(os.path.join(ROOT, "**", "*.scss"), recursive=True) + glob.glob(os.path.join(ROOT, "assets", "css", "*.map")):
     if "node_modules" not in stray:
-        err(os.path.relpath(stray, ROOT), "Sass/source-map file found; edit assets/css/styles.css directly")
+        err(os.path.relpath(stray, ROOT), "Sass/source-map file found; edit assets/css/site.css directly")
 
 for w in warnings:
     print("warning:", w)
