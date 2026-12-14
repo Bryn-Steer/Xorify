@@ -4657,7 +4657,7 @@ button.animate-btn::after,
   position: absolute;
   inset: 16px 16px 0 16px;
   border-radius: 40px;
-  background-image: url(./../images/section/hero-1.jpg);
+  background-image: url(./../images/section/hero-1.webp);
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
@@ -6161,7 +6161,7 @@ button.animate-btn::after,
 .section-page-title {
   padding-top: 60px;
   padding: 180px 0 120px;
-  background-image: url(./../images/section/hero-1.jpg);
+  background-image: url(./../images/section/hero-1.webp);
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
@@ -9798,3 +9798,22 @@ footer .footer-bottom::before {
 }
 
 /*# sourceMappingURL=styles.css.map */
+
+/* ---------------------------------------------------------------------------
+   Performance and accessibility additions (December 2026).
+   styles.css is the single source of truth for site styling; edit it directly.
+   ------------------------------------------------------------------------- */
+
+/* Smaller hero background on phones (the desktop file is preloaded only above 767px) */
+@media (max-width: 767px) {
+  .section-hero .hero-image,
+  .section-page-title {
+    background-image: url(./../images/section/hero-1-1200.webp);
+  }
+}
+
+/* Images carry width/height attributes to reserve space; keep their aspect ratio
+   wherever CSS sets only the width. Zero specificity so any existing rule wins. */
+:where(img[width][height]) {
+  height: auto;
+}

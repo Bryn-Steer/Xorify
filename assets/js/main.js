@@ -144,13 +144,26 @@
             });
             ripples = ripples.filter((r) => r.alpha > 0);
 
-            requestAnimationFrame(draw);
+            // Keep animating only while the trail is visible; it is hidden by default.
+            if (getComputedStyle(canvas).display !== "none") {
+                requestAnimationFrame(draw);
+            } else {
+                running = false;
+            }
         }
-        draw();
+        let running = false;
+        const start = () => {
+            if (!running) {
+                running = true;
+                requestAnimationFrame(draw);
+            }
+        };
+        if (getComputedStyle(canvas).display !== "none") start();
 
         $("#cursor").on("change", function () {
             if ($(this).is(":checked")) {
                 $("#trail").css("display", "block", "important");
+                start();
             } else {
                 $("#trail").css("display", "none", "important");
             }
@@ -320,5 +333,20 @@
         counter();
         dot();
         viewbox();
+        refreshScrollTriggersOnLazyImages();
     });
+
+    // Lazy-loaded images change the page height after GSAP has measured it.
+    // Re-measure (debounced) so scroll-triggered animations stay aligned.
+    function refreshScrollTriggersOnLazyImages() {
+        if (typeof ScrollTrigger === "undefined") return;
+        let timer;
+        const refresh = () => {
+            clearTimeout(timer);
+            timer = setTimeout(() => ScrollTrigger.refresh(), 150);
+        };
+        document.querySelectorAll('img[loading="lazy"]').forEach((img) => {
+            if (!img.complete) img.addEventListener("load", refresh, { once: true });
+        });
+    }
 })(jQuery);
