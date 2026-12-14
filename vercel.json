@@ -4,7 +4,7 @@
     { "source": "/index-v2.html", "destination": "/", "permanent": true },
     { "source": "/blog-standard.html", "destination": "/blog-two-columns.html", "permanent": true },
     { "source": "/blog-three-columns.html", "destination": "/blog-two-columns.html", "permanent": true },
-    { "source": "/assets/documents/Xorify - A Better Way PDFf.pdf", "destination": "/assets/documents/Xorify - A Better Way PDF.pdf", "permanent": false }
+    { "source": "/assets/documents/(.*)PDFf.pdf", "destination": "/assets/documents/Xorify%20-%20A%20Better%20Way%20PDF.pdf", "permanent": false }
   ],
   "headers": [
     {
