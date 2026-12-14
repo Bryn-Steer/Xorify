@@ -303,6 +303,7 @@
             $p.text(formatUSD(val));
             $p.next('.price-per').text(isYearly ? '/ year' : '/ month');
             });
+            $('.pricing-period').text(isYearly ? 'annually' : 'monthly');
         }
 
         $('#pricingSwitch').on('change', function() {

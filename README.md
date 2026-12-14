@@ -153,7 +153,7 @@ Recommended in the GA4 admin (owner action): mark `generate_lead` as a key event
 | Form | Where | Destination |
 |---|---|---|
 | Contact / enquiry | `index.html`, `about.html`, `service.html`, `work.html`, `contact.html` | Cloudflare Worker `xorifybrevo.brynsteer.workers.dev` (forwards to Brevo) |
-| Enquiry | `service-single.html` (noindex, not in navigation) | FormSubmit.co, with the `_honey` spam trap; posts to a personal mailbox |
+| Enquiry | `service-single.html` (noindex, not in navigation) | Same Cloudflare Worker and `forms.js` handling as the other enquiry forms (moved from FormSubmit in Phase 3); also sends `business_name` |
 | Growth value assessment | `about.html`, `service.html`, `work.html`, `service-single.html` | Calculated in the browser. Nothing is sent |
 | Visibility quick check and health check | `index.html`, `business_visibility_health_*.html` | Calculated in the browser. The health check keeps its result in `sessionStorage` |
 

@@ -35,7 +35,7 @@
         const recommendScale = scaleScore >= 7;
 
         const packageName = recommendScale ? "Scale Partner" : "Growth Essential";
-        const packageCost = recommendScale ? 1700 * 12 : 450 * 12;
+        const packageCost = recommendScale ? 1199 * 12 : 850 * 12; // listed monthly prices (service.html)
 
         let weaknessScore = 0;
         weaknessScore += 4 - websiteQuality;

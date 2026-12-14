@@ -654,7 +654,7 @@
                                         <i class="icon icon-envelope-solid"></i>
                                         <div class="content">
                                             <div class="title fw-semibold mb-2">E-mail</div>
-                                            <div class="text">brynsteer@outlook.com</div>
+                                            <div class="text"><a href="mailto:info@xorify.com">info@xorify.com</a></div>
                                         </div>
                                     </div>
 
@@ -670,11 +670,16 @@
                         </div>
 
                         <div class="col-lg-6">
-                            <form class="form-contact effectFade fadeUp" action="https://formsubmit.co/brynsteer@outlook.com" method="POST">
-                                <input type="hidden" name="_subject" value="New Xorify Website Enquiry">
-                                <input type="hidden" name="_captcha" value="false">
-                                <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
-                                <input type="hidden" name="_template" value="table">
+                            <form
+                                id="xorify-contact-form"
+                                action="https://xorifybrevo.brynsteer.workers.dev/"
+                                method="POST"
+                                data-ajax-form
+                                data-form-name="contact-service-single"
+                                class="form-contact effectFade fadeUp">
+                                <input type="hidden" name="access_key" value="4c12ae0e-597e-4f3c-b7c2-e022b4ea0b84">
+                                <input type="hidden" name="subject" value="New Xorify Website Enquiry">
+                                <input type="checkbox" name="botcheck" tabindex="-1" aria-hidden="true" style="display: none;">
 
                                 <h2 class="heading fw-semibold h4">Tell us about your project</h2>
 
@@ -712,11 +717,33 @@
                                     <textarea id="message-service-single" name="message" placeholder="Tell us what you need help with, what is not working and what you want to achieve." required></textarea>
                                 </div>
 
+                                <div class="mb-21">
+                                    <label class="d-flex align-items-start gap-12">
+                                        <input
+                                            type="checkbox"
+                                            name="marketing_consent"
+                                            value="yes"
+                                            style="width: auto; margin-top: 6px;"
+                                        >
+                                        <span>
+                                            I would like to receive useful emails from Xorify about services,
+                                            guidance and offers. I can unsubscribe at any time.
+                                        </span>
+                                    </label>
+                                </div>
+
                                 <p class="form-privacy text-body-3">
                                     We will use these details to respond to your enquiry.
                                     See our <a href="privacy.html">Privacy Policy</a> for how we handle your information.
                                 </p>
                                 <button type="submit" class="tf-btn w-100">Submit Enquiry</button>
+
+                                <div
+                                    id="form-status"
+                                    role="status"
+                                    aria-live="polite"
+                                    style="margin-top: 16px;"
+                                ></div>
                             </form>
                         </div>
                     </div>
@@ -797,7 +824,7 @@
                         <li><a href="accessibility.html">Accessibility</a></li>
                         <li><a href="sitemap.html">Sitemap</a></li>
                     </ul>
-                    <p class="footer-company">XORIFY LTD. Registered in England and Wales, company number 16316372. Registered office: 19 Bryn Meadows, Newtown, SY16 2DS, United Kingdom.</p>
+                    <p class="footer-company">XORIFY LTD. Registered in England and Wales, company number 16316372.</p>
                 </div>
             </div>
         </footer>
@@ -872,7 +899,7 @@
 </div>
                     <div class="canvas_foot">
                         <div class="left">
-                            <a href="mailto:Answers@Xorify.com" class="text-caption text-neutral-200">Answers@Xorify.com</a>
+                            <a href="mailto:info@xorify.com" class="text-caption text-neutral-200">info@xorify.com</a>
                             <p class="text-caption text-neutral-200">
                                 CUP <span class="clock"></span>
                             </p>
@@ -955,6 +982,7 @@
     <script defer src="assets/js/gsapAnimation.js"></script>
 
     <script defer src="assets/js/main.js"></script>
+    <script defer src="assets/js/forms.js"></script>
     <script defer src="assets/js/growth-assessment.js"></script>
 
 </body>
