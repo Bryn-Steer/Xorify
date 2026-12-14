@@ -106,6 +106,10 @@ vercel.json                   Security headers, cache headers and redirects for 
 2. Run `python3 scripts/build.py`.
 3. Run the checks below and commit the sources and the built files together.
 
+Case studies are written by `scripts/site/cases.py` (run it, then the build). Until a client gives written permission, its case study is preview-only: `PERMISSION` in `scripts/build.py` is `False`, the page is noindex and left out of the sitemap. **Before merging to `main`, set the approved clients to `True` and run `python3 scripts/build.py --release`**, which removes every unapproved case study and all links to it.
+
+Design and voice rules are in `DESIGN.md`.
+
 Case studies use only facts that can be checked against the delivered work. Do not add statistics, testimonials or client logos without the client's written permission.
 
 ## Styles

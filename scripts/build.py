@@ -21,7 +21,7 @@ SRC = os.path.join(ROOT, "scripts", "site")
 SITE = "https://www.xorify.com/"
 FORM_ACTION = "https://xorifybrevo.brynsteer.workers.dev/"
 CONSENT_VERSION = "2026-12-14"
-EMAIL = "info@xorify.com"
+EMAIL = "answers@xorify.com"
 PHONE = "+44 7306 123481"
 PHONE_HREF = "+447306123481"
 TODAY = date(2026, 12, 14).isoformat()
@@ -41,33 +41,45 @@ SERVICES = [
 CASES = {
     "carrington": dict(name="Carrington RUFC", sector="Community sport", place="Carrington, Manchester",
         status="Live", url="https://www.carringtonrugby.com/",
-        line="A rugby club website rebuilt to a measurable standard: accessible, fast and private by default.",
-        panel=("Rebuilt to<br><em>measurable</em><br>standards", "type-panel--forest")),
+        line="A volunteer-run rugby club, rebuilt to standards most large organisations never reach.",
+        panel=("Carrington RUFC: <em>The Pigs.</em>", "type-panel--forest", "Headline from the live site")),
     "blackstar": dict(name="Blackstar Security", sector="Security services", place="Manchester",
-        status="Launch in preparation", url=None, img="blackstar",
-        alt="Blackstar Security website shown on desktop, tablet and phone, with the headline A Better Way to Protect Your Venue",
-        line="Positioning a licensed security firm as the premium choice for venues, events and businesses."),
+        status="Launch in preparation", url=None,
+        line="Positioning a licensed security firm as the premium, people-led choice for venues and events.",
+        panel=("Security should <em>improve</em> the place it protects.", "type-panel--ink", "Headline from the delivered build")),
     "mulino": dict(name="Mulino", sector="Restaurant", place="Manchester", status="Live",
         url="https://www.mulinomanchester.co.uk/", img="mulino",
-        alt="Mulino restaurant website on laptop, tablet and phone: Neapolitan pizza, cicchetti and fresh pasta, with a Book a table button",
+        alt="Mulino restaurant website on laptop, tablet and phone: Neapolitan pizza, chicchetti and fresh pasta, with a Book a table button",
         line="An immersive restaurant website with menus, galleries and reservations, plus local search work."),
     "145": dict(name="One Four Five", sector="Café", place="Urmston", status="Live",
-        url="https://onefourfiveurmston.co.uk/", img="onefourfive",
-        alt="One Four Five café website on laptop, tablet and phone with the line Good food brings people together",
-        line="A warm café website with local search set-up and online table booking."),
+        url="https://onefourfiveurmston.co.uk/",
+        line="A warm café website with local search set-up and online table booking.",
+        panel=("One Four <em>Five</em>", "type-panel--sand", "Café · Urmston")),
     "mobile-tyres": dict(name="Mobile Tyres 24/7", sector="Automotive services", place="Manchester and Salford",
-        status="Platform built", url=None, img="mobiletyres",
-        alt="Mobile Tyres 24/7 website on laptop, tablet and phone with the headline Tyre Trouble Shouldn't Take Your Day With It",
-        line="A mobile tyre-fitting website and booking platform that gets drivers to the right tyre fast."),
-    "decent": dict(name="Decent", sector="Fashion", place="UK", status="Site built",
-        url=None, img="decent",
-        alt="Decent clothing website on laptop, tablet and phone with the poster headline Clothing for a more interesting tomorrow",
-        line="A brand-led fashion site built on poster-scale typography and imagery."),
+        status="Platform built", url=None,
+        line="A mobile tyre-fitting website and booking platform that gets drivers to the right tyre fast.",
+        panel=("A tyre problem shouldn’t take over <em>your day.</em>", "type-panel--oxblood", "Headline from the delivered build")),
+    "decent": dict(name="Decent", sector="Fashion", place="UK", status="Site built", url=None,
+        line="A brand-led fashion site built on poster-scale typography and a clear point of view.",
+        panel=("The apocalypse is <em>ordinary.</em>", "type-panel--black", "Headline from the delivered build")),
     "gleam-team": dict(name="Gleam Team", sector="Cleaning services", place="Greater Manchester",
         status="Pre-launch", url=None,
-        line="A pre-launch cleaning brand with a waiting list, clear service pages and an on-site assistant.",
-        panel=("Built to<br><em>launch</em><br>with demand", "type-panel--teal")),
+        line="A new cleaning brand built to launch with demand: a waiting list and an assistant with guardrails.",
+        panel=("A better feeling, <em>in every space.</em>", "type-panel--teal", "Headline from the preview site")),
 }
+
+# Client permission to publish each case study. Until a client agrees in writing, its case study is
+# built for the protected preview only: noindex, left out of sitemap.xml, and dropped entirely by
+#   python3 scripts/build.py --release
+PERMISSION = {"carrington": False, "blackstar": False, "mulino": False, "145": False,
+              "mobile-tyres": False, "decent": False, "gleam-team": False}
+RELEASE = "--release" in __import__("sys").argv
+CASE_ORDER = ["carrington", "blackstar", "mulino", "145", "mobile-tyres", "decent", "gleam-team"]
+
+
+def published(slug):
+    return PERMISSION.get(slug, False) or not RELEASE
+
 
 NAV = [("service.html", "Services", "services"), ("work.html", "Work", "work"), ("pricing.html", "Pricing", "pricing"),
        ("about.html", "About", "about"), ("insights.html", "Insights", "insights")]
@@ -95,10 +107,12 @@ def case_card(slug, heading="h3", eager=False):
                f'srcset="assets/images/work/{c["img"]}-640.webp 640w, assets/images/work/{c["img"]}.webp 1000w" '
                f'sizes="(min-width: 900px) 46vw, 92vw" width="1000" height="625" alt="{esc(c["alt"])}" {load}>')
     else:
-        text, cls = c["panel"]
-        fig = (f'<div class="type-panel {cls}" aria-hidden="true"><span class="s">{esc(c["sector"])}</span>'
-               f'<span class="t">{text}</span><span class="s">{esc(c["name"])}</span></div>')
+        text, cls, note = c["panel"]
+        fig = (f'<div class="type-panel {cls}"><span class="s">{esc(c["name"])}</span>'
+               f'<span class="t">{text}</span><span class="s">{esc(note)}</span></div>')
     pending = "" if c["status"] == "Live" else " status--pending"
+    if not published(slug):
+        return ""
     return (f'<a class="case-card" href="case-{slug}.html"><figure>{fig}</figure>'
             f'<div class="meta"><span>{esc(c["sector"])} · {esc(c["place"])}</span>'
             f'<span class="status{pending}">{esc(c["status"])}</span></div>'
@@ -106,7 +120,9 @@ def case_card(slug, heading="h3", eager=False):
 
 
 def cases(arg):
-    slugs = [s.strip() for s in arg.split(",") if s.strip()]
+    slugs = [s.strip() for s in arg.split(",") if s.strip() and published(s.strip())]
+    if not slugs:
+        return ""
     return '<div class="work-grid">' + "".join(case_card(s, eager=False) for s in slugs) + "</div>"
 
 
@@ -119,6 +135,39 @@ def service_rows(arg=""):
                    f'<div><p>{esc(line)}</p><a class="arrow-link" href="{slug}.html">'
                    f'<span>{esc(name)}<span class="visually-hidden">: how it works</span></span></a></div></li>')
     return '<ol class="rows">' + "".join(lis) + "</ol>"
+
+
+STAGES = [
+    ("Found", "People looking for what you do can find you.", ["local-seo", "paid-media"]),
+    ("Trusted", "What they find makes the business look as good as it is.", ["websites", "content"]),
+    ("Chosen", "It is obvious what to do next, and easy to do it.", ["websites"]),
+    ("Answered", "Every enquiry gets a fast, consistent reply and follow-up.", ["automation"]),
+]
+SERVICE_NAME = {s: n for s, n, _ in SERVICES}
+
+
+def system(arg=""):
+    current = arg.strip()
+    out = []
+    for i, (stage, line, svcs) in enumerate(STAGES, 1):
+        on = current in svcs
+        links = "".join(
+            f'<li><a href="{x}.html"{" aria-current=\"page\"" if x == current else ""}>{esc(SERVICE_NAME[x])}</a></li>' for x in svcs)
+        out.append(f'<li class="stage{" is-current" if on else ""}"><span class="stage-n">0{i}</span>'
+                   f'<h3 class="stage-t">{stage}</h3><p>{esc(line)}</p><ul class="stage-s">{links}</ul></li>')
+    return '<ol class="system">' + "".join(out) + "</ol>"
+
+
+def case_nav(arg):
+    slug = arg.strip()
+    live = [c for c in CASE_ORDER if published(c)]
+    if slug not in live or len(live) < 2:
+        return ""
+    nxt = live[(live.index(slug) + 1) % len(live)]
+    c = CASES[nxt]
+    return (f'<section class="next-case on-ink2"><div class="wrap"><a href="case-{nxt}.html">'
+            f'<span class="eyebrow">Next project</span><span class="next-t">{esc(c["name"])}</span>'
+            f'<span class="next-l">{esc(c["line"])}</span></a></div></section>')
 
 
 SERVICE_OPTIONS = ["A new website", "Search and local visibility", "Content and photography", "Paid media",
@@ -142,7 +191,8 @@ def contact_form(arg):
 <div class="field"><label for="{fid}-service">What do you need?</label><select id="{fid}-service" name="service_required"><option value="">Choose one (optional)</option>{opts}</select></div>
 </div>
 <div class="field"><label for="{fid}-business">Business name <span class="muted">(optional)</span></label><input id="{fid}-business" type="text" name="business_name" autocomplete="organization" maxlength="200"></div>
-<div class="field"><label for="{fid}-message">What would you like to change?</label><p class="hint" id="{fid}-message-hint">A few lines is plenty: what the business does, what is not working and any deadline.</p><textarea id="{fid}-message" name="message" required maxlength="5000" aria-describedby="{fid}-message-hint"></textarea></div>
+<div class="field"><label for="{fid}-message">What would you like to change?</label><p class="hint" id="{fid}-message-hint">A few lines is plenty: what the business does, what is not working and any deadline.</p><textarea id="{fid}-message" name="message" required maxlength="5000" aria-describedby="{fid}-message-hint"></textarea>
+<div class="context-note" data-context-note hidden><p>We have added your result to the message. Edit it or <button type="button" class="linklike-dark" data-context-remove>remove it</button> before sending.</p></div></div>
 <p class="small">We use these details only to reply to your enquiry. See the <a href="privacy.html">privacy policy</a>.</p>
 <div class="actions"><button type="submit" class="btn btn--accent" data-track-cta>Send enquiry</button></div>
 <div role="status" aria-live="polite" class="form-status"></div>
@@ -200,7 +250,7 @@ SELFCHECK = [
 
 def selfcheck(arg=""):
     items = "".join(
-        f'<li><label><input type="checkbox" name="sc{i}"><span><b>{esc(s)}</b><span>{esc(d)}</span></span></label></li>'
+        f'<li><label><input type="checkbox" name="sc{i}"><span><b data-k="{esc(k)}">{esc(s)}</b><span>{esc(d)}</span></span></label></li>'
         for i, (k, s, d) in enumerate(SELFCHECK, 1))
     return f'''<form id="selfcheck" class="tool" aria-labelledby="selfcheck-title">
 <h3 id="selfcheck-title" class="h-md mb-3">Tick what is true today</h3>
@@ -208,7 +258,7 @@ def selfcheck(arg=""):
 <ul class="checks mt-3">{items}</ul>
 <div class="actions mt-4"><button type="submit" class="btn btn--accent">See my result</button></div>
 <div id="selfcheck-result" class="result" hidden tabindex="-1" aria-live="polite"><p class="h-md" id="sc-title"></p><p id="sc-body"></p>
-<p><a href="business_visibility_health_check.html">Take the full health check</a> or <a href="contact.html">ask us to look</a>.</p></div>
+<div class="actions handoff"><button type="button" class="btn btn--accent" data-handoff="selfcheck">Add this result to an enquiry</button><a class="btn btn--ghost" href="business_visibility_health_check.html">Take the full health check</a></div></div>
 </form>'''
 
 
@@ -224,7 +274,7 @@ def breakeven(arg=""):
 </div>
 </div>
 <div class="actions mt-4"><button type="submit" class="btn btn--accent">Work it out</button></div>
-<div id="breakeven-result" class="result" hidden tabindex="-1" aria-live="polite"><p class="figure" id="be-needed"></p><p id="be-detail"></p><p id="be-verdict"></p></div>
+<div id="breakeven-result" class="result" hidden tabindex="-1" aria-live="polite"><p class="figure" id="be-needed"></p><p id="be-detail"></p><p id="be-verdict"></p><div class="actions handoff"><button type="button" class="btn btn--ghost" data-handoff="breakeven">Add this to an enquiry</button></div></div>
 </form>'''
 
 
@@ -257,7 +307,7 @@ def health(arg):
         return f.read()
 
 
-PARTIALS = {"cases": cases, "services": service_rows, "contact-form": contact_form, "tiers": tiers,
+PARTIALS = {"system": system, "case-nav": case_nav, "cases": cases, "services": service_rows, "contact-form": contact_form, "tiers": tiers,
             "selfcheck": selfcheck, "breakeven": breakeven, "cta": cta, "legal": legal, "posts": posts_list,
             "health": health}
 
@@ -292,6 +342,7 @@ def head(meta, name):
     extra_js = "".join(f'\n<script src="{j}" defer></script>' for j in meta.get("js", []))
     canonical = "" if "noindex" in robots else f'\n<link rel="canonical" href="{url}">'
     preload = ('\n<link rel="preload" href="assets/fonts/site/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>'
+               '\n<link rel="preload" href="assets/fonts/site/instrument-serif-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>'
                '\n<link rel="preload" href="assets/fonts/site/inter-tight-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>')
     schema = meta.get("schema") or []
     org = {"@type": "ProfessionalService", "@id": SITE + "#organization", "name": "Xorify",
@@ -385,8 +436,36 @@ def footer():
 PLACEHOLDER = re.compile(r"<!--\s*@([a-z-]+)(?::([^>]*?))?\s*-->")
 
 
+def project_index(arg):
+    slugs = [x.strip() for x in arg.split(",") if x.strip() and published(x.strip())]
+    rows = []
+    for slug in slugs:
+        c = CASES[slug]
+        if c.get("img"):
+            th = (f'<img src="assets/images/work/{c["img"]}-640.webp" width="640" height="400" alt="" loading="lazy" decoding="async">')
+        else:
+            th = f'<span class="type-panel type-panel--mini {c["panel"][1]}"><span class="t">{c["panel"][0]}</span></span>'
+        rows.append(f'<li><a href="case-{slug}.html"><span class="th" aria-hidden="true">{th}</span>'
+                    f'<span class="nm">{esc(c["name"])}</span><span class="ln">{esc(c["line"])}</span>'
+                    f'<span class="st">{esc(c["sector"])} · {esc(c["status"])}</span></a></li>')
+    return '<ul class="index">' + "".join(rows) + "</ul>" if rows else ""
+
+
+PARTIALS["index"] = project_index
+
+
+def case_links(arg=""):
+    return "".join(f'<li><a href="case-{c}.html">{esc(CASES[c]["name"])}</a></li>' for c in CASE_ORDER if published(c))
+
+
+PARTIALS["case-links"] = case_links
+
+
 def render(meta, body, name):
     body = body.replace("{{crumbs}}", crumbs(meta.get("crumbs")))
+    # Blocks that point at an unpublished case study disappear from release builds.
+    body = re.sub(r'<(p|div|section)\b[^>]*\bdata-case="([a-z0-9-]+)"[^>]*>.*?</\1>',
+                  lambda m: m.group(0) if published(m.group(2)) else "", body, flags=re.S)
     body = PLACEHOLDER.sub(lambda m: PARTIALS[m.group(1)](m.group(2) or ""), body)
     if "data-ajax-form" in body:
         meta = dict(meta, js=list(meta.get("js", [])) + ["assets/js/forms.js"])
@@ -433,12 +512,22 @@ def main():
     pages_dir = os.path.join(SRC, "pages")
     for fn in sorted(os.listdir(pages_dir)):
         if fn.endswith(".html"):
+            slug = fn[5:-5] if fn.startswith("case-") else None
+            if slug and not published(slug):
+                continue
             meta, body = read_page(os.path.join(pages_dir, fn))
+            if slug and not PERMISSION.get(slug):
+                meta["robots"] = "noindex, nofollow"
             outputs[fn] = render(meta, body, fn)
     for i, p in enumerate(POSTS):
         meta, body = article_page(p, i)
         outputs[p["slug"] + ".html"] = render(meta, body, p["slug"] + ".html")
 
+    if RELEASE:
+        for c in CASE_ORDER:
+            path = os.path.join(ROOT, f"case-{c}.html")
+            if not published(c) and os.path.exists(path):
+                os.remove(path)
     for fn, text in outputs.items():
         with open(os.path.join(ROOT, fn), "w", encoding="utf-8", newline="\n") as f:
             f.write(text)

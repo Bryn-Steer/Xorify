@@ -74,6 +74,9 @@
             if (needed <= 2) verdict.textContent = "A low bar. If you can win a couple of extra customers a month from better visibility, ongoing work is likely to be worth testing.";
             else if (needed <= 8) verdict.textContent = "Reasonable, but worth checking against how many enquiries you get now and how many you convert.";
             else verdict.textContent = "A high bar for a monthly retainer. A one-off website or a smaller, focused piece of work may be the better place to start.";
+            be.setAttribute("data-summary", "Break-even check: " + (be.elements.plan.selectedOptions[0] || {}).text +
+                " needs " + needed + (needed === 1 ? " extra customer" : " extra customers") + " a month (" + money(value) +
+                " per customer, " + margin + "% margin).");
             out.hidden = false;
             out.focus();
             track("breakeven_check");
@@ -99,9 +102,56 @@
                 title.textContent = ticked + " of 6: visibility is likely limiting growth";
                 body.textContent = "Several of the basics are not working together. Consistent monthly work on search, content and conversion is likely to make a measurable difference. We will confirm that in a review before you commit.";
             }
+            var names = Array.prototype.map.call(sc.querySelectorAll("input[type=checkbox]:checked"), function (c) {
+                return c.closest("label").querySelector("b").getAttribute("data-k");
+            });
+            sc.setAttribute("data-summary", "Visibility self-check: " + ticked + " of 6 statements apply" +
+                (names.length ? " (" + names.join(", ") + ")." : "."));
             out.hidden = false;
             out.focus();
             track("visibility_selfcheck");
         });
+    }
+
+    /* Hand a tool result to the enquiry form. Only on the visitor's request; nothing is sent until they submit. */
+    var KEY = "xorify-enquiry-context";
+    Array.prototype.forEach.call(document.querySelectorAll("[data-handoff]"), function (btn) {
+        btn.addEventListener("click", function () {
+            var src = document.getElementById(btn.getAttribute("data-handoff"));
+            var text = src && src.getAttribute("data-summary");
+            if (!text) return;
+            try { sessionStorage.setItem(KEY, text); } catch (e) { /* storage unavailable: still go to the form */ }
+            track("tool_handoff");
+            window.location.href = "contact.html?from=tool#enquiry-contactcontact";
+        });
+    });
+
+    function healthSummary() {
+        try {
+            var r = JSON.parse(sessionStorage.getItem("xorify_visibility_health_result") || "null");
+            if (!r || typeof r.overallScore !== "number") return "";
+            var weak = (r.priorities || []).slice(0, 3).map(function (p) { return p.label + " (" + Math.round(p.score) + ")"; });
+            return "Visibility health check: overall " + Math.round(r.overallScore) + " out of 100." +
+                (weak.length ? " Weakest areas: " + weak.join(", ") + "." : "");
+        } catch (e) { return ""; }
+    }
+
+    var from = (window.location.search.match(/[?&]from=([a-z]+)/) || [])[1];
+    var msg = document.querySelector("form[data-ajax-form] textarea[name=message]");
+    var note = document.querySelector("[data-context-note]");
+    if (from && msg && note) {
+        var summary = "";
+        if (from === "health") summary = healthSummary();
+        else if (from === "tool") { try { summary = sessionStorage.getItem(KEY) || ""; } catch (e) { summary = ""; } }
+        if (summary && !msg.value) {
+            msg.value = summary + "\n\n";
+            note.hidden = false;
+            note.querySelector("[data-context-remove]").addEventListener("click", function () {
+                msg.value = msg.value.replace(summary, "").replace(/^\s+/, "");
+                note.hidden = true;
+                try { sessionStorage.removeItem(KEY); } catch (e) { /* ignore */ }
+                msg.focus();
+            });
+        }
     }
 })();
