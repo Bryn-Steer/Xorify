@@ -128,6 +128,8 @@ for path in pages:
         if 'property="og:title"' not in html:
             warn(name, "no Open Graph tags")
 
+    if re.search(r"<<[a-zA-Z]", html):
+        err(name, "stray '<' before a tag (renders as visible text)")
     if re.search(r"googletagmanager\.com/gtag/js|gtag\('config'", html):
         err(name, "loads Google Analytics directly; use assets/js/analytics.js")
     if re.search(r"fonts\.(googleapis|gstatic)\.com", html):
