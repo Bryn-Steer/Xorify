@@ -1,0 +1,21 @@
+# macOS
+.DS_Store
+._*
+
+# Editors
+*.swp
+.idea/
+
+# Environment and secrets (none are needed today; never commit them)
+.env
+.env.*
+!.env.example
+
+# Vercel CLI link data
+.vercel/
+
+# Tooling output
+node_modules/
+*.log
+.lighthouseci/
+lighthouse-reports/

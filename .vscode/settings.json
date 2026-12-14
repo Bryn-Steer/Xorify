@@ -1,3 +1,18 @@
 {
-    "liveServer.settings.port": 5501
+    "liveServer.settings.port": 5501,
+    "liveServer.settings.root": "/",
+    "files.eol": "auto",
+    "files.insertFinalNewline": true,
+    "files.exclude": {
+        "**/.DS_Store": true
+    },
+    "search.exclude": {
+        "assets/css/styles.css.map": true,
+        "assets/js/*.min.js": true,
+        "assets/css/*.min.css": true,
+        "assets/documents/**": true
+    },
+    "html.format.wrapAttributes": "preserve",
+    "editor.formatOnSave": false,
+    "css.lint.unknownAtRules": "ignore"
 }
