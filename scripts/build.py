@@ -46,6 +46,7 @@ CASES = {
     "blackstar": dict(name="Blackstar Security", sector="Security services", place="Manchester",
         status="Launch in preparation", url=None,
         line="Positioning a licensed security firm as the premium, people-led choice for venues and events.",
+        img="blackstar", alt="Blackstar Security website home page: Security should improve the place it protects, with a Request a quote button",
         panel=("Security should <em>improve</em> the place it protects.", "type-panel--ink", "Headline from the delivered build")),
     "mulino": dict(name="Mulino", sector="Restaurant", place="Manchester", status="Live",
         url="https://www.mulinomanchester.co.uk/", img="mulino",
@@ -58,10 +59,11 @@ CASES = {
     "mobile-tyres": dict(name="Mobile Tyres 24/7", sector="Automotive services", place="Manchester and Salford",
         status="Platform built", url=None,
         line="A mobile tyre-fitting website and booking platform that gets drivers to the right tyre fast.",
+        img="mobile-tyres", alt="Mobile Tyres 24/7 website home page: We’ll be with you in 30 minutes, beside a tyre finder that searches by registration and postcode",
         panel=("A tyre problem shouldn’t take over <em>your day.</em>", "type-panel--oxblood", "Headline from the delivered build")),
     "decent": dict(name="Decent", sector="Fashion", place="UK", status="Site built", url=None,
         line="A brand-led fashion site built on poster-scale typography and a clear point of view.",
-        panel=("The apocalypse is <em>ordinary.</em>", "type-panel--black", "Headline from the delivered build")),
+        panel=("The apocalypse is <em>ordinary.</em>", "type-panel--black", "Brand line from the delivered build")),
     "gleam-team": dict(name="Gleam Team", sector="Cleaning services", place="Greater Manchester",
         status="Pre-launch", url=None,
         line="A new cleaning brand built to launch with demand: a waiting list and an assistant with guardrails.",
@@ -99,9 +101,15 @@ def crumbs(items):
     return f'<nav class="crumbs" aria-label="Breadcrumb"><ol>{"".join(lis)}</ol></nav>'
 
 
+def has_img(c):
+    """Client screenshots stay out of the public repository until the client agrees to publication
+    (see README). A case uses its image only when the file is present; otherwise its headline panel."""
+    return bool(c.get("img")) and os.path.exists(os.path.join(ROOT, "assets", "images", "work", f'{c["img"]}-640.webp'))
+
+
 def case_card(slug, heading="h3", eager=False):
     c = CASES[slug]
-    if c.get("img"):
+    if has_img(c):
         load = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
         fig = (f'<img src="assets/images/work/{c["img"]}-640.webp" '
                f'srcset="assets/images/work/{c["img"]}-640.webp 640w, assets/images/work/{c["img"]}.webp 1000w" '
@@ -441,7 +449,7 @@ def project_index(arg):
     rows = []
     for slug in slugs:
         c = CASES[slug]
-        if c.get("img"):
+        if has_img(c):
             th = (f'<img src="assets/images/work/{c["img"]}-640.webp" width="640" height="400" alt="" loading="lazy" decoding="async">')
         else:
             th = f'<span class="type-panel type-panel--mini {c["panel"][1]}"><span class="t">{c["panel"][0]}</span></span>'

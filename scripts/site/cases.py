@@ -36,6 +36,16 @@ def page(slug, title, desc, name, h1, lede, facts, visual, brief, chapters, evid
 def panel(text, cls, note):
     return f'<figure class="render"><div class="type-panel panel-hero {cls}"><span class="s">{note}</span><span class="t">{text}</span><span class="s">&nbsp;</span></div></figure>'
 
+def shots(slug, alt_d, alt_m, caption, fallback):
+    # Screenshots are added to the repository only once the client agrees to publication.
+    if not os.path.exists(os.path.join(OUT, "..", "..", "..", "assets", "images", "work", f"{slug}-m.webp")):
+        return panel(*fallback)
+    return (f'<figure class="render shot-pair"><img class="shot-d" src="assets/images/work/{slug}-1280.webp" '
+            f'srcset="assets/images/work/{slug}-640.webp 640w, assets/images/work/{slug}.webp 1000w, assets/images/work/{slug}-1280.webp 1280w" '
+            f'sizes="(min-width: 1340px) 960px, (min-width: 760px) 72vw, 94vw" width="1280" height="800" alt="{alt_d}" fetchpriority="high">'
+            f'<img class="shot-m" src="assets/images/work/{slug}-m.webp" width="390" height="844" alt="{alt_m}" loading="lazy" decoding="async">'
+            f'<figcaption>{caption}</figcaption></figure>')
+
 def journey(steps, title):
     lis = "".join(f"<li><b>{a}</b><span>{b}</span></li>" for a, b in steps)
     return f'<ol class="journey" style="--n:{len(steps)}" aria-label="{title}">{lis}</ol>'
@@ -64,7 +74,10 @@ page("blackstar", "Blackstar Security case study: premium positioning for a secu
  "Blackstar Security", "Making a security firm <em>the premium choice.</em>",
  "Blackstar Security provides door supervision and security guarding for venues, events and businesses. The new website presents it as the people-led, trustworthy choice rather than one more firm competing on price.",
  [("Client", "Blackstar Security"), ("Sector", "Security services"), ("Scope", "Positioning, website, copy, technical SEO"), ("Status", '<span class="status status--pending">Launch in preparation</span>')],
- panel("Security should <em>improve</em> the place it protects.", "type-panel--ink", "Headline from the delivered build"),
+ shots("blackstar", "Blackstar Security home page on desktop: the headline Security should improve the place it protects, a night-time photograph of the team, and Request a quote and Check your venue buttons",
+       "The same home page on a phone, with a Test your venue button",
+       "Screenshots of the delivered build (local copy) on desktop and phone. Not yet live.",
+       ("Security should <em>improve</em> the place it protects.", "type-panel--ink", "Headline from the delivered build")),
  "Venue managers are choosing who to trust with their customers’ safety. <em>The website has to earn that before the first call.</em>",
  [("Challenge", "<p>Security websites tend to look alike: stock photography, vague promises and long lists of services. Buyers compare on price because nothing else stands out. Blackstar needed to compete on credibility.</p>"),
   ("Approach", '<ul class="ticks"><li>Lead with what good security does for a venue, not with a list of services.</li><li>Real photography of the team, not stock images.</li><li>A page for each type of buyer, written in their language.</li><li>Every company and regulatory claim checked against public registers, or held back until the client confirms it.</li></ul>'),
@@ -111,7 +124,10 @@ page("mobile-tyres", "Mobile Tyres 24/7 case study: booking platform for mobile 
  "Mobile Tyres 24/7", "Getting drivers to <em>the right tyre, fast.</em>",
  "Mobile Tyres 24/7 fits tyres at the roadside, at home or at work across Manchester and Salford. Its customers are often stuck, in a hurry and on a phone.",
  [("Client", "Mobile Tyres 24/7"), ("Sector", "Automotive services"), ("Scope", "Website, booking platform, payments"), ("Status", '<span class="status status--pending">Platform built</span>')],
- panel("A tyre problem shouldn’t take over <em>your day.</em>", "type-panel--oxblood", "Headline from the delivered build"),
+ shots("mobile-tyres", "Mobile Tyres 24/7 home page on desktop: the headline We’ll be with you in 30 minutes beside a tyre finder with registration and postcode fields",
+       "The same home page on a phone, with the tyre finder below the headline",
+       "Screenshots of the delivered build (local copy) on desktop and phone. Not yet live.",
+       ("A tyre problem shouldn’t take over <em>your day.</em>", "type-panel--oxblood", "Headline from the delivered build")),
  "A driver with a flat tyre does not want to browse. <em>Coverage, the right tyre, the price, a time. In that order.</em>",
  [("Challenge", "<p>The service is bought under pressure. Every extra screen or unclear price risks the driver calling someone else.</p>"),
   ("Approach", '<ul class="ticks"><li>One primary action on every screen, starting from the car.</li><li>Strong contrast and large touch targets for use at the roadside.</li><li>A booking flow with no detours from vehicle to payment.</li></ul>'),
@@ -126,7 +142,7 @@ page("decent", "Decent case study: a brand-led fashion website | Xorify",
  "Decent", "Fashion with something <em>to say.</em>",
  "Decent is a UK clothing label with a strong point of view. Its website needed to feel like the brand: bold, graphic and confident.",
  [("Client", "Decent"), ("Sector", "Fashion"), ("Scope", "Website design and build"), ("Status", '<span class="status status--pending">Site built</span>')],
- panel("The apocalypse is <em>ordinary.</em>", "type-panel--black", "Headline from the delivered build"),
+ panel("The apocalypse is <em>ordinary.</em>", "type-panel--black", "Brand line from the delivered build"),
  "Young labels compete with the polish of far bigger brands. <em>A template would have made Decent look like everyone else.</em>",
  [("Challenge", "<p>The label needed a site with the attitude of its clothing and its brand pack, not a generic shop theme.</p>"),
   ("Approach", '<ul class="ticks"><li>Work from the brand pack, not a template.</li><li>Poster-scale typography as the main design device.</li><li>Keep the journey simple: the collection and the story behind it.</li></ul>'),

@@ -108,6 +108,8 @@ vercel.json                   Security headers, cache headers and redirects for 
 
 Case studies are written by `scripts/site/cases.py` (run it, then the build). Until a client gives written permission, its case study is preview-only: `PERMISSION` in `scripts/build.py` is `False`, the page is noindex and left out of the sitemap. **Before merging to `main`, set the approved clients to `True` and run `python3 scripts/build.py --release`**, which removes every unapproved case study and all links to it.
 
+Screenshots of client builds are kept out of this repository, which is public, until the client agrees to publication. A case uses its screenshot only when the files exist in `assets/images/work/`; otherwise it shows its headline panel. Blackstar and Mobile Tyres screenshots, with the capture script, are held locally in `~/Developer/xorify-pending-screenshots/`. Once a client agrees, copy that client's `.webp` files into `assets/images/work/` and run `python3 scripts/site/cases.py && python3 scripts/build.py`.
+
 Design and voice rules are in `DESIGN.md`.
 
 Case studies use only facts that can be checked against the delivered work. Do not add statistics, testimonials or client logos without the client's written permission.
