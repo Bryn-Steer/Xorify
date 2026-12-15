@@ -39,10 +39,13 @@ SERVICES = [
 
 # Only facts that can be checked against the delivered work. See scripts/site/README.md.
 CASES = {
+    "xorify": dict(name="Xorify", sector="Our own studio", place="Manchester", status="This website", url=None,
+        img="xorify", alt="The Xorify home page before and after the rebuild: a template design with stock icons, and the new hand-built design",
+        line="Our own website, rebuilt by hand: 4.4 MB to 247 KB, 66 requests to 12, and an honest brand to sell from."),
     "carrington": dict(name="Carrington RUFC", sector="Community sport", place="Carrington, Manchester",
         status="Live", url="https://www.carringtonrugby.com/",
         line="A volunteer-run rugby club, rebuilt to standards most large organisations never reach.",
-        panel=("Carrington RUFC: <em>The Pigs.</em>", "type-panel--forest", "Headline from the live site")),
+        comp="score", panel=("Carrington RUFC: <em>The Pigs.</em>", "type-panel--forest", "Headline from the live site")),
     "blackstar": dict(name="Blackstar Security", sector="Security services", place="Manchester",
         status="Launch in preparation", url=None,
         line="Positioning a licensed security firm as the premium, people-led choice for venues and events.",
@@ -55,11 +58,12 @@ CASES = {
     "145": dict(name="One Four Five", sector="Café", place="Urmston", status="Live",
         url="https://onefourfiveurmston.co.uk/",
         line="A warm café website with local search set-up and online table booking.",
-        panel=("One Four <em>Five</em>", "type-panel--sand", "Café · Urmston")),
+        comp="numeral", panel=("One Four <em>Five</em>", "type-panel--sand", "Café · Urmston")),
     "mobile-tyres": dict(name="Mobile Tyres 24/7", sector="Automotive services", place="Manchester and Salford",
         status="Platform built", url=None,
         line="A mobile tyre-fitting website and booking platform that gets drivers to the right tyre fast.",
         img="mobile-tyres", alt="Mobile Tyres 24/7 website home page: We’ll be with you in 30 minutes, beside a tyre finder that searches by registration and postcode",
+        comp="journey", steps=["Vehicle", "Tyres", "Pricing", "Booking", "Payment"],
         panel=("A tyre problem shouldn’t take over <em>your day.</em>", "type-panel--oxblood", "Headline from the delivered build")),
     "decent": dict(name="Decent", sector="Fashion", place="UK", status="Site built", url=None,
         line="A brand-led fashion site built on poster-scale typography and a clear point of view.",
@@ -67,19 +71,21 @@ CASES = {
     "gleam-team": dict(name="Gleam Team", sector="Cleaning services", place="Greater Manchester",
         status="Pre-launch", url=None,
         line="A new cleaning brand built to launch with demand: a waiting list and an assistant with guardrails.",
+        comp="guard", guard=["Answers from its knowledge file only", "Links only to approved pages", "100 replies a day by default", "A person when it is unsure"],
         panel=("A better feeling, <em>in every space.</em>", "type-panel--teal", "Headline from the preview site")),
 }
 
 # Client permission to publish each case study. Until a client agrees in writing, its case study is
 # built for the protected preview only: noindex, left out of sitemap.xml, and dropped entirely by
 #   python3 scripts/build.py --release
-PERMISSION = {"carrington": False, "blackstar": False, "mulino": False, "145": False,
+PERMISSION = {"xorify": True,  # our own work: always published
+              "carrington": False, "blackstar": False, "mulino": False, "145": False,
               "mobile-tyres": False, "decent": False, "gleam-team": False,
               # Harris Landscapes and Othryx, carried over from the original site: no delivery records
               # in the project files yet. Set True once the owner confirms the names and the work.
               "more-projects": False}
 RELEASE = "--release" in __import__("sys").argv
-CASE_ORDER = ["carrington", "blackstar", "mulino", "145", "mobile-tyres", "decent", "gleam-team"]
+CASE_ORDER = ["xorify", "carrington", "blackstar", "mulino", "145", "mobile-tyres", "decent", "gleam-team"]
 
 
 def published(slug):
@@ -110,21 +116,46 @@ def has_img(c):
     return bool(c.get("img")) and os.path.exists(os.path.join(ROOT, "assets", "images", "work", f'{c["img"]}-640.webp'))
 
 
-def case_card(slug, heading="h3", eager=False):
+def case_fig(slug, mini=False, eager=False):
+    """The visual for a project card or index row. Each project gets a composition built from facts
+    in its delivered work (scores, journeys, guardrails), so the grid is not a row of identical mock-ups."""
     c = CASES[slug]
     if has_img(c):
+        if mini:
+            return f'<img src="assets/images/work/{c["img"]}-640.webp" width="640" height="400" alt="" loading="lazy" decoding="async">'
         load = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
-        fig = (f'<img src="assets/images/work/{c["img"]}-640.webp" '
-               f'srcset="assets/images/work/{c["img"]}-640.webp 640w, assets/images/work/{c["img"]}.webp 1000w" '
-               f'sizes="(min-width: 900px) 46vw, 92vw" width="1000" height="625" alt="{esc(c["alt"])}" {load}>')
-    else:
-        text, cls, note = c["panel"]
-        fig = (f'<div class="type-panel {cls}"><span class="s">{esc(c["name"])}</span>'
-               f'<span class="t">{text}</span><span class="s">{esc(note)}</span></div>')
-    pending = "" if c["status"] == "Live" else " status--pending"
+        return (f'<img src="assets/images/work/{c["img"]}-640.webp" '
+                f'srcset="assets/images/work/{c["img"]}-640.webp 640w, assets/images/work/{c["img"]}.webp 1000w" '
+                f'sizes="(min-width: 900px) 46vw, 92vw" width="1000" height="625" alt="{esc(c["alt"])}" {load}>')
+    text, cls, note = c["panel"]
+    comp = c.get("comp")
+    name = f'<span class="s">{esc(c["name"])}</span>'
+    if comp == "score":
+        body = ('<span class="comp-score" role="img" aria-label="Lighthouse 100 in all four categories">'
+                + "".join(f"<span><b>100</b><i>{k}</i></span>" for k in ["Perf", "A11y", "BP", "SEO"]) + "</span>")
+        return f'<div class="type-panel comp {cls}">{name}{body}<span class="s">Lighthouse, live site</span></div>'
+    if comp == "journey":
+        steps = "".join(f'<li><b>{i:02d}</b>{esc(t)}</li>' for i, t in enumerate(c["steps"], 1))
+        return (f'<div class="type-panel comp {cls}">{name}<ol class="comp-journey" aria-label="Booking journey">{steps}</ol>'
+                f'<span class="s">Booking journey, delivered build</span></div>')
+    if comp == "guard":
+        lis = "".join(f"<li>{esc(t)}</li>" for t in c["guard"])
+        return (f'<div class="type-panel comp {cls}">{name}<ul class="comp-guard" aria-label="Assistant guardrails">{lis}</ul>'
+                f'<span class="s">Assistant guardrails, preview site</span></div>')
+    if comp == "numeral":
+        return (f'<div class="type-panel comp {cls}">{name}<span class="comp-numeral" aria-hidden="true">145</span>'
+                f'<span class="s">{esc(note)}</span></div>')
+    return f'<div class="type-panel {cls}">{name}<span class="t">{text}</span><span class="s">{esc(note)}</span></div>'
+
+
+def case_card(slug, heading="h3", eager=False, wide=False):
+    c = CASES[slug]
     if not published(slug):
         return ""
-    return (f'<a class="case-card" href="case-{slug}.html"><figure>{fig}</figure>'
+    fig = case_fig(slug, eager=eager)
+    pending = "" if c["status"] in ("Live", "This website") else " status--pending"
+    cls = "case-card case-card--wide" if wide else "case-card"
+    return (f'<a class="{cls}" href="case-{slug}.html"><figure>{fig}</figure>'
             f'<div class="meta"><span>{esc(c["sector"])} · {esc(c["place"])}</span>'
             f'<span class="status{pending}">{esc(c["status"])}</span></div>'
             f'<{heading}>{esc(c["name"])}</{heading}><p>{esc(c["line"])}</p></a>')
@@ -134,7 +165,7 @@ def cases(arg):
     slugs = [s.strip() for s in arg.split(",") if s.strip() and published(s.strip())]
     if not slugs:
         return ""
-    return '<div class="work-grid">' + "".join(case_card(s, eager=False) for s in slugs) + "</div>"
+    return '<div class="work-grid">' + "".join(case_card(s, wide=(s == "xorify")) for s in slugs) + "</div>"
 
 
 def service_rows(arg=""):
@@ -155,17 +186,29 @@ STAGES = [
     ("Answered", "Every enquiry gets a fast, consistent reply and follow-up.", ["automation"]),
 ]
 SERVICE_NAME = {s: n for s, n, _ in SERVICES}
+# What goes wrong at each stage, shown with the stages on the home page.
+STAGE_PROBLEMS = {
+    "Found": ("Not found", "Someone nearby searches for what you do and finds a competitor first."),
+    "Trusted": ("Not convinced", "They find you, but the website undersells the business."),
+    "Chosen": ("Not acted on", "No obvious next step, or a form that asks for too much."),
+    "Answered": ("Not answered", "They wait for a reply and book whoever answered first."),
+}
 
 
 def system(arg=""):
     current = arg.strip()
+    problems = current == "problems"
     out = []
     for i, (stage, line, svcs) in enumerate(STAGES, 1):
         on = current in svcs
         links = "".join(
             f'<li><a href="{x}.html"{" aria-current=\"page\"" if x == current else ""}>{esc(SERVICE_NAME[x])}</a></li>' for x in svcs)
+        prob = ""
+        if problems:
+            pt, pl = STAGE_PROBLEMS[stage]
+            prob = f'<p class="stage-p"><b>{esc(pt)}.</b> {esc(pl)}</p>'
         out.append(f'<li class="stage{" is-current" if on else ""}"><span class="stage-n">0{i}</span>'
-                   f'<h3 class="stage-t">{stage}</h3><p>{esc(line)}</p><ul class="stage-s">{links}</ul></li>')
+                   f'<h3 class="stage-t">{stage}</h3>{prob}<p>{esc(line)}</p><ul class="stage-s">{links}</ul></li>')
     return '<ol class="system">' + "".join(out) + "</ol>"
 
 
@@ -208,6 +251,18 @@ def contact_form(arg):
 <div class="actions"><button type="submit" class="btn btn--accent" data-track-cta>Send enquiry</button></div>
 <div role="status" aria-live="polite" class="form-status"></div>
 </form>'''
+
+
+def price_rows(arg=""):
+    rows = [("Website", "£995", "one-off", "A better place to send customers: designed, built and launched.", "websites.html"),
+            ("Visibility", "£695", "a month", "Steady content, local search and enquiry improvements, reviewed monthly.", "local-seo.html"),
+            ("AI automation", "£895", "a month", "Replies, follow-up and admin handled, with a person approving what matters.", "automation.html")]
+    lis = "".join(f'<li><a href="{h}"><span class="pr-n">{n}</span><span class="pr-p"><b>{p}</b> {u}</span>'
+                  f'<span class="pr-l">{l}</span></a></li>' for n, p, u, l, h in rows)
+    return f'<ul class="price-rows">{lis}</ul>'
+
+
+PARTIALS_EXTRA = {"price-rows": price_rows}
 
 
 def tiers(arg=""):
@@ -453,17 +508,15 @@ def project_index(arg):
     rows = []
     for slug in slugs:
         c = CASES[slug]
-        if has_img(c):
-            th = (f'<img src="assets/images/work/{c["img"]}-640.webp" width="640" height="400" alt="" loading="lazy" decoding="async">')
-        else:
-            th = f'<span class="type-panel type-panel--mini {c["panel"][1]}"><span class="t">{c["panel"][0]}</span></span>'
-        rows.append(f'<li><a href="case-{slug}.html"><span class="th" aria-hidden="true">{th}</span>'
+        th = case_fig(slug, mini=True)
+        rows.append(f'<li><a href="case-{slug}.html"><div class="th" aria-hidden="true">{th}</div>'
                     f'<span class="nm">{esc(c["name"])}</span><span class="ln">{esc(c["line"])}</span>'
                     f'<span class="st">{esc(c["sector"])} · {esc(c["status"])}</span></a></li>')
     return '<ul class="index">' + "".join(rows) + "</ul>" if rows else ""
 
 
 PARTIALS["index"] = project_index
+PARTIALS.update(PARTIALS_EXTRA)
 
 
 def case_links(arg=""):
@@ -541,8 +594,8 @@ def sync_redirects():
 
 
 def main():
-    if RELEASE and not any(PERMISSION[c] for c in CASE_ORDER):
-        print("WARNING: no case study has publication permission; the Work page and home proof section will be empty.")
+    if RELEASE and not any(PERMISSION[c] for c in CASE_ORDER if c != "xorify"):
+        print("WARNING: no client case study has publication permission; the Work page shows only the Xorify studio case.")
     sync_redirects()
     outputs = {}
     pages_dir = os.path.join(SRC, "pages")

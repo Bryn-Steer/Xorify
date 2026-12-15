@@ -8,7 +8,8 @@ OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "pages")
 def link(url, label):
     return f'<a href="{url}" target="_blank" rel="noopener noreferrer">{label}<span class="visually-hidden"> (opens in a new tab)</span></a>'
 
-def page(slug, title, desc, name, h1, lede, facts, visual, brief, chapters, evidence, credits, schema_name):
+def page(slug, title, desc, name, h1, lede, facts, visual, brief, chapters, evidence, credits, schema_name,
+         callout="We publish figures only where we measured them ourselves. Commercial results such as bookings and revenue belong to the client and are not shown."):
     fm = {"title": title, "description": desc, "nav": "work", "og_type": "article",
           "crumbs": [["Home", "index.html"], ["Work", "work.html"], [name, None]],
           "schema": [{"@type": "CreativeWork", "name": schema_name, "creator": {"@id": "https://www.xorify.com/#organization"}}]}
@@ -26,7 +27,7 @@ def page(slug, title, desc, name, h1, lede, facts, visual, brief, chapters, evid
 <section class="section"><div class="wrap">{chs}</div></section>
 {evidence}
 <section class="section section--credits" aria-label="Project details"><div class="wrap"><div class="credits">{cr}</div>
-<p class="callout mt-3">We publish figures only where we measured them ourselves. Commercial results such as bookings and revenue belong to the client and are not shown.</p></div></section>
+<p class="callout mt-3">{callout}</p></div></section>
 <!-- @case-nav: {slug} -->
 <!-- @cta -->
 '''
@@ -168,3 +169,73 @@ page("gleam-team", "Gleam Team case study: launching a cleaning brand with deman
  [("Services", ["Brand website", "Waiting list", "AI assistant"]), ("Built with", ["Serverless function", "Cloudflare Workers AI", "Consent records per sign-up"]), ("Status", ["Pre-launch preview"])],
  "Gleam Team website")
 print("written")
+
+# ------------------------------------------------------------------ Xorify (our own work)
+BA = """<figure class="render before-after">
+<div class="ba-pair">
+<div class="ba-col"><p class="ba-label">Before · original site</p>
+<img src="assets/images/work/xorify-before-1280.webp" srcset="assets/images/work/xorify-before-640.webp 640w, assets/images/work/xorify-before-1280.webp 1280w" sizes="(min-width: 900px) 46vw, 94vw" width="1280" height="800" alt="The original Xorify home page: a template design with the headline We Make You Visible To Your Customers, floating app icons and three buttons" fetchpriority="high"></div>
+<div class="ba-col"><p class="ba-label ba-label--after">After · this website</p>
+<img src="assets/images/work/xorify-after-1280.webp" srcset="assets/images/work/xorify-after-640.webp 640w, assets/images/work/xorify-after-1280.webp 1280w" sizes="(min-width: 900px) 46vw, 94vw" width="1280" height="800" alt="The new Xorify home page: the headline Be the obvious choice when customers look for you, beside two overlapping red circles labelled found, trusted and chosen"></div>
+</div>
+<figcaption>Home page at 1440 pixels wide, captured from local copies of both versions, December 2026. Other companies’ logos in the original design are blurred.</figcaption>
+</figure>"""
+
+IDENTITY = """<section class="section on-ivory" aria-labelledby="id-title"><div class="wrap">
+<div class="section-head"><div><p class="eyebrow">Identity system</p><h2 id="id-title" class="h-xl">Two circles, <em>one decision.</em></h2></div>
+<p class="lede">The two circles of the Xorify mark became the idea the whole site is built on: customers choose where being found and being trusted overlap.</p></div>
+<div class="identity">
+<div class="id-mark"><svg viewBox="0 0 320 200" role="img" aria-label="The Xorify mark: two overlapping red circles with a dark lens where they meet"><circle cx="120" cy="100" r="80" fill="#FF3B27"/><circle cx="200" cy="100" r="80" fill="#FF3B27"/><path d="M160 30.7A80 80 0 0 1 160 169.3A80 80 0 0 1 160 30.7Z" fill="#0A1113"/></svg><p class="caption">The mark, redrawn as the site’s main illustration</p></div>
+<ul class="id-colours" aria-label="Colour palette">
+<li style="--c:#0A1113"><span class="sw"></span><b>Ink</b><span>#0A1113</span></li>
+<li style="--c:#F2EEE4"><span class="sw"></span><b>Ivory</b><span>#F2EEE4</span></li>
+<li style="--c:#FF3B27"><span class="sw"></span><b>Signal red</b><span>#FF3B27</span></li>
+<li style="--c:#B8230D"><span class="sw"></span><b>Deep red</b><span>#B8230D</span><span class="hint">red for text on light backgrounds</span></li>
+</ul>
+<div class="id-type">
+<p class="id-serif">Instrument Serif <em>for the voice</em></p>
+<p class="id-sans">Inter Tight for reading: plain, compact, easy on a phone.</p>
+<p class="id-mono">JetBrains Mono · labels · facts · captions</p>
+</div>
+</div>
+</div></section>"""
+
+ENQUIRY = """<section class="section on-dark" aria-labelledby="enq-title"><div class="wrap split">
+<div><p class="eyebrow">Automation and tools</p><h2 id="enq-title" class="h-xl">From first question <em>to a reply.</em></h2>
+<p class="lede mt-3">Three free tools help visitors decide whether they need us. If they do, the result travels into the enquiry, so nobody types it twice.</p></div>
+<div><ul class="flow flow--dark">
+<li><b>Decide</b><span>Thirty-second self-check, break-even calculator or full visibility health check. Answers stay in the browser.</span></li>
+<li><b>Hand off</b><span>One button adds the result to the enquiry form, where the visitor can edit or remove it before sending.</span></li>
+<li><b>Check</b><span>Clear errors on the form, a hidden spam trap instead of a puzzle, and no double sending.</span></li>
+<li><b>Deliver</b><span>A Cloudflare Worker passes the enquiry to the studio inbox by email. Marketing sign-up is switched off.</span></li>
+<li><b>Reply</b><span>From the person who would do the work.</span></li>
+</ul></div>
+</div></section>"""
+
+MEASURED = """<section class="section on-ink2" aria-labelledby="m-title"><div class="wrap split">
+<div><p class="eyebrow">Measured</p><h2 id="m-title" class="h-xl">Lighter, faster, <em>open to everyone.</em></h2></div>
+<div><table class="ba-table"><caption class="visually-hidden">Home page before and after the rebuild</caption>
+<thead><tr><th scope="col">Home page</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+<tbody>
+<tr><th scope="row">Page weight</th><td>4.4 MB</td><td>247 KB</td></tr>
+<tr><th scope="row">Requests</th><td>66</td><td>12</td></tr>
+<tr><th scope="row">Main content visible</th><td>9.2 s</td><td>0.8 s</td></tr>
+<tr><th scope="row">Accessibility score</th><td>87</td><td>100</td></tr>
+</tbody></table>
+<p class="caption">Lighthouse lab test on a simulated mid-range phone, median of three runs, both versions served from local copies, December 2026. Analytics requests were blocked in both.</p></div>
+</div></section>"""
+
+page("xorify", "Xorify case study: rebuilding our own studio website | Xorify",
+ "How Xorify rebuilt its own website by hand: a new identity, published prices, tools that qualify enquiries, and a home page that went from 4.4 MB to 247 KB.",
+ "Xorify", "Our own website, <em>rebuilt by hand.</em>",
+ "The studio’s first website ran on a purchased template: stock icons, heavy scripts, template copy and a testimonial we could not verify. We rebuilt it to the standard we sell, and measured the difference.",
+ [("Client", "Xorify (our own studio)"), ("Scope", "Identity, website, copy, tools, enquiry handling"), ("Year", "2026"), ("Status", "This website")],
+ BA,
+ "A studio that sells websites is judged on its own. <em>Ours had to prove the standard before it could sell it.</em>",
+ [("Challenge", "<p>The original site looked like thousands of others built from the same template. It loaded 4.4 MB and 66 files before a visitor saw anything, scored 87 for accessibility, and said little that a business owner could check: no prices, no real work, no clear next step.</p>"),
+  ("Approach", '<ul class="ticks"><li>One idea, drawn from the name: be both found and trusted.</li><li>Hand-written pages, generated from a single source so every page meets the same checks.</li><li>Published prices and written scope, so a visitor can decide before calling.</li><li>Nothing claimed that we cannot show: work is published only with each client’s permission.</li></ul>'),
+  ("Solution", "<p>A new identity built around the XOR mark, an editorial type system and a restrained palette. More than twenty-five pages with structured data, a strict content security policy and consent-first analytics. Three tools that help visitors judge whether they need us, and an enquiry route that carries their answers straight to a reply. Every change runs automated accessibility, performance and security checks.</p>")],
+ MEASURED + IDENTITY + ENQUIRY,
+ [("Services", ["Brand identity", "Website design and build", "Copywriting", "Interactive tools", "Enquiry handling"]), ("Built with", ["Hand-written HTML, CSS and JavaScript", "A small Python build, no page builder", "Cloudflare Worker for enquiries", "Automated checks on every change"]), ("Status", ["This website"])],
+ "Xorify website",
+ callout="Our own project, so we can show everything. Figures are lab measurements we took ourselves; they are not a promise of what another site will score.")
